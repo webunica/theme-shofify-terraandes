@@ -1,0 +1,104 @@
+
+<style>
+  .apf-rooted-section {
+    background-color: #222; /* Dark background */
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+  }
+  .apf-rooted-row {
+     display: flex;
+     flex-wrap: wrap;
+  }
+  .apf-rooted-content {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .apf-rooted-image {
+    flex: 0 0 50%;
+    max-width: 50%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    min-height: 500px;
+  }
+  
+  .apf-rooted-title {
+    color: #EBC03E;
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .apf-rooted-text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #eee;
+  }
+  .apf-rooted-text strong {
+    color: #EBC03E; /* Highlight color */
+    font-weight: 700;
+  }
+
+  @media (max-width: 991px) {
+    .apf-rooted-content { flex: 0 0 100%; max-width: 100%; padding: 40px 20px; }
+    .apf-rooted-image { flex: 0 0 100%; max-width: 100%; height: 300px; }
+    .apf-rooted-title { font-size: 32px; }
+  }
+</style>
+
+<section class="apf-rooted-section">
+  <div class="apf-rooted-row">
+    <div class="apf-rooted-content">
+       <h2 class="apf-rooted-title">{{ section.settings.title }}</h2>
+       <div class="apf-rooted-text">
+         {{ section.settings.content }}
+       </div>
+    </div>
+    <div class="apf-rooted-image lazyload" 
+         {% if section.settings.image != blank %}
+         style="background-image: url({{ section.settings.image | img_url: '1200x' }});"
+         {% else %}
+         style="background-color: #444;"
+         {% endif %}
+    >
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About APF Rooted",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "ROOTED IN PATAGONIA"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>APF honeys are sourced from <strong>remote, pristine ecosystems</strong>...</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Right Side Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About APF Rooted",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

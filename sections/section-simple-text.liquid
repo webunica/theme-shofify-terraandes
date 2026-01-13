@@ -1,0 +1,179 @@
+{% schema %}
+{
+  "name": "Simple Text Centered",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Heading",
+      "default": "YOUR TEXT HERE"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size (Desktop)",
+      "default": 123
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>Add your descriptive text here to support the main heading.</p>"
+    },
+    {
+      "type": "range",
+      "id": "content_size",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Content Font Size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "Content Color",
+      "default": "#333333"
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "Content Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Section Colors & Padding"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Simple Text Centered",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  /* Import Inter font if not already present in theme */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap');
+
+  .simple-text-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    width: 100%;
+    display: block;
+  }
+  
+  .simple-text-{{ section.id }}__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    text-align: center;
+  }
+
+  .simple-text-{{ section.id }}__title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900; /* Black weight */
+    font-size: {{ section.settings.heading_size }}px;
+    line-height: 1.1;
+    color: {{ section.settings.text_color }};
+    margin: 0;
+    display: inline-block;
+    word-break: break-word;
+  }
+
+  .simple-text-{{ section.id }}__content {
+    color: {{ section.settings.content_color }};
+    font-size: {{ section.settings.content_size }}px;
+    line-height: 1.6;
+    margin-top: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: {{ section.settings.content_align }};
+  }
+  .simple-text-{{ section.id }}__content p {
+    margin-bottom: 1em;
+  }
+  .simple-text-{{ section.id }}__content p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 991px) {
+    .simple-text-{{ section.id }}__title {
+      font-size: 80px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .simple-text-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | divided_by: 1.5 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | divided_by: 1.5 }}px;
+    }
+    .simple-text-{{ section.id }}__title {
+      font-size: 48px; /* Significantly smaller for mobile to fit screen */
+    }
+  }
+</style>
+
+<div class="simple-text-{{ section.id }}">
+  <div class="simple-text-{{ section.id }}__container">
+    {% if section.settings.title != blank %}
+      <h2 class="simple-text-{{ section.id }}__title">
+        {{ section.settings.title | newline_to_br }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.content != blank %}
+      <div class="simple-text-{{ section.id }}__content">
+        {{ section.settings.content }}
+      </div>
+    {% endif %}
+  </div>
+</div>

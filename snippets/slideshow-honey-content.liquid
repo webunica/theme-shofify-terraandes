@@ -1,0 +1,292 @@
+<div class="luxury-grid-wrapper">
+  
+    <!-- Mobile Title / Top Title injected here to ensure visibility/ordering on mobile -->
+    <div class="luxury-mobile-titles d-lg-none">
+       <p class="luxury-toptitle">THE WORLD’S MOST</p>
+       <h2 class="luxury-title">AWARDED HONEY</h2>
+    </div>
+
+  <div class="luxury-grid">
+    
+    <div class="col-item col-left">
+      <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/image-Photoroom.png?v=1764274050" alt="Awards &amp; Unmatched quality text" class="left-awards-composition" width="280" height="auto" loading="lazy">
+    </div>
+
+    <div class="col-item col-center">
+      <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/frascos.png?v=1764265518" alt="Miel Patagonia Premium" class="center-image-responsive" width="1000" height="auto" loading="lazy">
+    </div>
+
+    <div class="col-item col-right">
+      <a href="/collections/all" class="luxury-btn">
+        Shop honey <span style="font-size:1.2em; line-height:0;">→</span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* 1. ESTRUCTURA BASE */
+  .luxury-grid-wrapper {
+    width: 100%;
+    max-width: 1284px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column; /* Default stack for mobile titles */
+    position: relative;
+    z-index: 10;
+    overflow: visible !important; 
+    margin-top: -30px; 
+    padding-bottom: 40px;
+  }
+
+  .luxury-grid {
+    display: grid;
+    /* Distribución de columnas Desktop */
+    grid-template-columns: 1fr 1.8fr 1fr; 
+    width: 100%;
+    align-items: end; 
+    gap: 20px;
+    height: 100%;
+  }
+
+  /* 2. CONFIGURACIÓN DE COLUMNAS */
+  .col-item {
+    display: flex;
+    position: relative;
+  }
+  
+  .col-left {
+    justify-content: flex-start; 
+    align-items: flex-end;      
+    padding-bottom: 10px;
+    text-align: left;           
+  }
+
+  .col-center { 
+    justify-content: center; 
+    z-index: 20; 
+  }
+
+  .col-right { 
+    justify-content: flex-end; 
+    align-items: flex-end;
+    z-index: 30;
+    padding-bottom: 15px;
+  }
+
+  /* 3. IMAGENES */
+  .left-awards-composition {
+    width: auto;
+    max-width: 280px;
+    height: auto;
+    filter: contrast(1.1);
+    display: block;
+    margin: 0; 
+  }
+
+  .center-image-responsive {
+    width: 140%; 
+    max-width: 1000px;
+    height: auto;
+    margin-left: -20%;
+    margin-top: 10px; 
+    filter: drop-shadow(0 40px 80px rgba(0,0,0,0.7)); 
+  }
+
+  /* 5. ESTILO DEL BOTÓN */
+  .luxury-btn {
+    background-color: #E5C365;
+    color: #000;
+    text-decoration: none;
+    padding: 15px 45px;
+    border-radius: 50px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    white-space: nowrap;
+  }
+
+  .luxury-btn:hover {
+    background-color: #FFFFFF;
+    transform: translateY(-3px);
+  }
+
+  /* ESTILO TITULOS PROPIOS (MOBILE ONLY HTML) */
+  .luxury-mobile-titles {
+    text-align: center;
+    padding-top: 20px;
+    margin-bottom: -10px;
+    z-index: 40;
+  }
+  .luxury-toptitle {
+    color: #fff;
+    font-size: 14px; 
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+  .luxury-title {
+    color: #E5C365; /* Amarillo Honey */
+    font-family: 'Poppins', sans-serif; /* Asumiendo fuente del tema o similar */
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+
+  /* OCULTAR ELEMENTOS DEL TEMA PARA ESTE SLIDE ESPECÍFICO */
+  /* Usamos parent selector hack si es posible, o asumimos que este style se inyecta localmente */
+  /* Como no podemos salir del scope fácilmente sin ID, confiamos en que 'slideshow__btn-wrapper' se oculta globalmente
+     pero SOLO dentro de este contenedor si está scopeado. 
+     Dado que este snippet está DENTRO de un div, el CSS global afectaría a todo si no tenemos cuidado.
+     Pero como esto es un snippet liquid renderizado inline, el style tag afecta GLOBALMENTE hasta donde llegue.
+     Es peligroso. Mejor usar selectores más específicos si es posible.
+  */
+
+  /* Safer hide: Target sibling elements via general sibling combinator? No, we are inside. */
+  /* Best effort: Hide the theme button wrapper specifically using !important locally if it acts globally? 
+     No, styles in body are global. 
+     We should try to scope this. THIS IS IMPORTANT. 
+     We can scope with the block ID if we passed it, but we didn't pass block ID to snippet.
+     
+     HACK: Hide .slideshow__btn-wrapper globally? NO, that breaks other slides.
+     
+     LUCKILY: In slideshow-1.liquid, the custom_html is rendered AFTER the button.
+     Standard order: Titles -> Button -> Custom HTML.
+     
+     So we cannot easily hide the "Previous siblings" (Title/Button) from CSS inside Custom HTML without :has().
+     
+     :has() is widely supported in 2024. Let's use it.
+  */
+
+  .slideshow__text-content:has(.luxury-grid-wrapper) .slideshow__btn-wrapper,
+  .slideshow__text-content:has(.luxury-grid-wrapper) .slideshow__title,
+  .slideshow__text-content:has(.luxury-grid-wrapper) .slideshow__subtitle,
+  .slideshow__text-content:has(.luxury-grid-wrapper) .slideshow__toptitle,
+  .slideshow__text-content:has(.luxury-grid-wrapper) .list-unstyled {
+      display: none !important;
+  }
+
+  /* ESTILOS DE TEXTO DESKTOP (Themes handled by theme JS/CSS usually, but we hid them above) */
+  /* Wait, on desktop we hid the theme titles too? 
+     Yes, because we want to use OUR custom layout (which technically renders images).
+     BUT the desktop design had the titles separately?
+     The JSON implies titles are fields.
+     The Design uses a Big Title.
+     If we hide the theme title, we must PROVIDE the desktop title in our HTML too, or unhide it for desktop.
+     
+     Let's Unhide for Desktop (min-width: 992px) IF we want to use theme titles.
+     Actually, the user's desktop design has a huge "AWARDED HONEY" title.
+     Theme title handles animation nicely.
+     Maybe we should ONLY hide them on mobile?
+     
+     User issue was "Duplication". Duplication happened because Mobile Wrapper + Desktop Wrapper BOTH showed.
+     We removed Mobile Wrapper.
+     Now only Desktop Wrapper shows.
+     
+     On Mobile: Desktop Wrapper shows Theme Title (Hidden by theme CSS) + Custom HTML.
+     On Desktop: Desktop Wrapper shows Theme Title + Custom HTML.
+     
+     So on Mobile, Theme Title is hidden by Theme CSS. We need to SHOW it.
+     So we either Force Show (override theme CSS) or Provide our own.
+     Providing our own is safer for layout control (stacking).
+     
+     So: Hide Theme Elements GLOBALLY for this slide, and Render everything ourselves.
+     This gives us 100% control.
+     
+     So I need to add Desktop Titles to the HTML above too.
+  */
+
+  /* Desktop Titles HTML Injection (Visible on lg+) */
+  .luxury-desktop-titles {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      text-align: left;
+  }
+  @media (min-width: 992px) {
+     .luxury-desktop-titles {
+         display: block;
+     }
+     /* Hide our mobile titles on desktop */
+     .luxury-mobile-titles {
+         display: none;
+     }
+  }
+
+
+  /* 6. RESPONSIVE (MÓVIL) */
+  @media (max-width: 1024px) {
+    .luxury-grid-wrapper {
+        margin-top: 0; 
+        align-items: center; 
+        justify-content: center;
+        padding-top: 10px;
+    }
+    .luxury-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 15px; /* Menor gap */
+      justify-items: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* REORDENAR ELEMENTOS */
+    /* 1. Miel (Centro) */
+    .col-center { 
+        order: 1; 
+        width: 100%;
+        margin-top: 0px; 
+        margin-bottom: -20px; /* Overlap effect? */
+        z-index: 5;
+    }
+    
+    /* 2. Premios (Izquierda original) */
+    .col-left { 
+        order: 2; 
+        justify-content: center; 
+        text-align: center; 
+        width: 100%;
+        padding-bottom: 0px;
+        z-index: 6;
+    }
+    
+    /* 3. Botón (Derecha original) */
+    .col-right { 
+        order: 3; 
+        justify-content: center; 
+        width: 100%; 
+        padding-bottom: 20px;
+        z-index: 7;
+    }
+
+    .center-image-responsive { 
+      width: 80%; /* Más pequeño en móvil para que quepa todo */
+      max-width: 320px; 
+      margin-left: 0;
+      margin-top: 0;
+    }
+    
+    .left-awards-composition {
+        max-width: 200px; 
+        margin: 0 auto; 
+    }
+    
+    /* Ensure text is white/visible against dark BG */
+    .luxury-toptitle { color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+    .luxury-title { color: #E5C365; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+  }
+</style>

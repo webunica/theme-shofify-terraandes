@@ -1,0 +1,39 @@
+<span class="site-header__link site-header__cart js-mini-cart">
+  <span class="js-toggle-cart" title="{{'cart.general.title' | t}}">
+    {%- include 'icon-cart' -%}
+    <span class="icon__fallback-text">{{ 'layout.cart.title' | t }}</span>
+    <span class="js-cart-count site-header__cart-indicator">{{cart.item_count}}</span>
+  </span>
+  <div class="mini-cart-content shadow text-center" style="border-radius: 45px !important; overflow: hidden !important;">
+    <div class="mini-cart-header d-flex justify-content-between align-items-center p-3">
+        <h3 class="m-0 font-weight-bold" style="color: var(--color-gold); text-transform: uppercase;">{{'cart.general.title' | t}}</h3>
+        <button type="button" class="close js-close-mini-cart" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="js-mini-cart-content"></div>
+    <div class="text-center mt-3">
+        <span style="font-size: 13px; color: #be8e07ff;"><i class="fa fa-lock"></i> Secure Checkout Guaranteed</span>
+    </div>
+    <div class="mini-cart-footer p-3">
+        <div class="mini-cart-total d-flex justify-content-between align-items-center mb-3">
+            <span class="font-weight-bold">{{'cart.label.total' | t }}</span>
+            <span class="js-cart-total font-weight-bold text-right" style="font-size: 1.25rem;">{{cart.total_price | money}}</span>
+        </div>
+    {%- include 'free-shipping' -%}
+    <div class="mini-cart-taxes">
+      {{'cart.general.taxes_and_shipping_at_checkout' | t}}
+    </div>
+    <div class="mini-cart-btns mt-4">
+      <a class="btn gradient-theme js-cart-btn-checkout btn-primary w-100 {% if cart.item_count == 0 %} disabled{% endif %}" href="/checkout">{{'cart.general.checkout' | t }}</a>
+      <a class="btn btn-link btn-sm js-cart-btn-cart" href="/cart">{{'cart.general.update' | t }}</a>
+    </div>
+
+    {%- if settings.safe_checkout_pcart != blank -%}
+    <div class="mini-cart-safe-checkout">
+      <img class="lazyload" data-src="{{ settings.safe_checkout_pcart | img_url: '500x' }}"/>
+    </div>
+    {%- endif -%}
+    </div> <!-- End mini-cart-footer -->
+  </div>
+</span>

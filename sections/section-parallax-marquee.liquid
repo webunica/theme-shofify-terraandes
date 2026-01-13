@@ -1,0 +1,195 @@
+{% schema %}
+{
+  "name": "Parallax Marquee",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text",
+      "label": "Marquee Text",
+      "default": "RAW MEDICINAL HONEY FROM PATAGONIA • "
+    },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "<p>From this untouched wilderness comes honey unlike any other: <strong>born wild, refined by nature, and proven by science.</strong></p>"
+    },
+    {
+       "type": "range",
+       "id": "overlay_opacity",
+       "min": 0,
+       "max": 100,
+       "step": 10,
+       "unit": "%",
+       "label": "Overlay Opacity",
+       "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Parallax Marquee",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  /* 1. CONTENEDOR PRINCIPAL */
+  .parallax-marquee-section-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: 600px; /* Altura de la sección */
+    overflow: hidden;
+    display: flex;
+    align-items: center; /* Centrar verticalmente */
+    justify-content: center;
+  }
+  
+  .parallax-marquee-section-{{ section.id }} * {
+     box-sizing: border-box; 
+  }
+
+  /* 2. FONDO PARALLAX */
+  .parallax-bg-{{ section.id }} {
+    {% if section.settings.bg_image %}
+    background-image: url('{{ section.settings.bg_image | img_url: '2000x' }}');
+    {% else %}
+    background-image: url('https://cdn.shopify.com/s/files/1/0975/7619/0233/files/impresionante-vista-de-un-bosque-increible-con-muchos-arboles_2x_089184dd-3a1c-454d-9c85-1fec94db5e69.png?v=1764285517');
+    {% endif %}
+    background-attachment: fixed; /* EFECTO PARALLAX MÁGICO */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+  }
+
+  /* 3. CAPA DE OSCURECIMIENTO (OVERLAY) */
+  .parallax-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }}); 
+    z-index: 2;
+  }
+
+  /* 4. CONTENEDOR DE CONTENIDO */
+  .parallax-content {
+    position: relative;
+    z-index: 3; /* Encima del overlay */
+    width: 100%;
+    text-align: center;
+  }
+
+  /* 5. ANIMACIÓN MARQUEE (TEXTO GIGANTE) */
+  .marquee-wrapper {
+    width: 100%;
+    overflow: hidden; /* Oculta lo que se sale de la pantalla */
+    white-space: nowrap;
+    padding: 20px 0;
+  }
+
+  .marquee-track {
+    display: inline-block;
+    animation: scrollInfinite 25s linear infinite; /* Velocidad de rotación */
+  }
+
+  .marquee-item {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 100px; /* Tamaño Masivo */
+    font-weight: 900; /* Extra Bold */
+    color: #EBC956;   /* El Amarillo/Dorado de tu marca */
+    text-transform: uppercase;
+    margin-right: 40px; /* Espacio entre frases */
+    line-height: 1;
+  }
+
+  /* Definición de la Animación */
+  @keyframes scrollInfinite {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Mueve la mitad del track para el loop */
+  }
+
+  /* 6. SUBTÍTULO */
+  .parallax-subtitle-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .parallax-subtitle {
+    color: #FFFFFF;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    margin-top: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  }
+  
+  .parallax-subtitle p {
+    margin: 0;
+  }
+
+  .parallax-subtitle strong {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* 7. RESPONSIVE (CELULARES) */
+  @media (max-width: 768px) {
+    .parallax-marquee-section-{{ section.id }} {
+      height: 350px; /* Reducir altura significativamente para no ocupar toda la pantalla */
+    }
+    
+    .parallax-bg-{{ section.id }} {
+      /* En móviles el fixed suele fallar o causar saltos, mejor scroll o local */
+      background-attachment: scroll; 
+      background-position: center center;
+    }
+    
+    .marquee-item {
+      font-size: 56px; /* Ajuste para lectura rápida sin ser demasiado agresivo */
+      margin-right: 25px;
+    }
+    
+    .parallax-subtitle-container {
+      padding: 0 30px;
+    }
+
+    .parallax-subtitle {
+      font-size: 15px;
+      line-height: 1.4;
+    }
+  }
+</style>
+
+<div class="parallax-marquee-section-{{ section.id }}">
+  
+  <div class="parallax-bg-{{ section.id }}"></div>
+  
+  <div class="parallax-overlay"></div>
+
+  <div class="parallax-content">
+    
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        {% for i in (1..4) %}
+        <span class="marquee-item">{{ section.settings.marquee_text }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="parallax-subtitle-container">
+      <div class="parallax-subtitle">
+        {{ section.settings.subtitle }}
+      </div>
+    </div>
+
+  </div>
+</div>

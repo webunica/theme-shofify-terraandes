@@ -1,0 +1,165 @@
+<!-- blog-template-3.liquid -->
+<style>
+  /* Custom APF Centering */
+  .apf-blog-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 15px;
+      padding-right: 15px;
+  }
+
+  .blog-header-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 60px;
+    color: #000000;
+    text-align: left;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-top: 40px; /* Added spacing from top */
+  }
+  
+  .blog-list-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 60px 0;
+  }
+  .blog-list-item:first-child {
+      padding-top: 0;
+  }
+  
+  .blog-list-info {
+    flex: 1;
+    padding-right: 40px;
+  }
+  
+  .blog-list-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+    display: block;
+  }
+  
+  .blog-list-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    color: #E5BE3C; /* Gold */
+    text-align: left;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .blog-list-title a {
+      color: #E5BE3C;
+      text-decoration: none;
+      transition: opacity 0.3s;
+  }
+  .blog-list-title a:hover {
+      opacity: 0.8;
+  }
+  
+  .blog-list-readmore {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #000;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  .blog-list-readmore svg {
+      margin-left: 10px;
+      width: 20px;
+      height: 20px;
+  }
+  
+  .blog-list-image-wrap {
+    flex: 0 0 324px;
+    max-width: 324px;
+  }
+  .blog-list-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    .blog-header-title { font-size: 40px; }
+    .blog-list-item { flex-direction: column; }
+    .blog-list-image-wrap { flex: 0 0 100%; max-width: 100%; margin-bottom: 20px; order: -1; /* Image first on mobile? User didn't specify but standard practice */ }
+    /* Actually image was on right in desktop. If we flex-col, it goes to bottom. Let's keep it bottom or check order. 
+       Usually Feature image is top on mobile. */
+    .blog-list-info { padding-right: 0; }
+    .blog-list-title { font-size: 30px; }
+  }
+</style>
+
+<!-- Replaced 'container' with 'apf-blog-container' for specific centering -->
+<div class="apf-blog-container">
+  <div class="row">
+    <div class="col-12">
+      <!-- Custom Header -->
+      <h1 class="blog-header-title">{{ blog.title }}</h1>
+      
+      <!-- Articles List -->
+      {%- paginate blog.articles by 12 -%}
+      <div class="blog-list-container">
+        {%- for article in blog.articles -%}
+        <div class="blog-list-item">
+          
+          <div class="blog-list-info">
+             <span class="blog-list-date">{{ article.published_at | date: "%B %d, %Y" }}</span>
+             <h2 class="blog-list-title">
+               <a href="{{ article.url }}">{{ article.title }}</a>
+             </h2>
+             <a href="{{ article.url }}" class="blog-list-readmore">
+               Read more 
+               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+               </svg>
+             </a>
+          </div>
+          
+          <div class="blog-list-image-wrap">
+             <a href="{{ article.url }}">
+               {% if article.image %}
+                 <img class="blog-list-image lazyload" data-src="{{ article.image | img_url: '600x' }}" alt="{{ article.title | escape }}">
+               {% else %}
+                 {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+               {% endif %}
+             </a>
+          </div>
+          
+        </div>
+        {%- endfor -%}
+      </div>
+      
+      {%- if paginate.pages > 1 -%}
+      <div class="pagination mt-5">
+        {{ paginate | default_pagination | replace: '&laquo; Previous', '&larr;' | replace: 'Next &raquo;', '&rarr;' }}
+      </div>
+      {%- endif -%}
+      {%- endpaginate -%}
+      
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Blog Template APF List",
+    "settings": [
+       {
+        "type": "header",
+        "content": "Uses Custom APF Design"
+       }
+    ]
+  }
+{% endschema %}

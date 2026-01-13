@@ -1,0 +1,382 @@
+{% schema %}
+{
+  "name": "Comparison Section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "default": "SIMILAR PROPERTIES AS MANUKA,<br>MUCH BETTER TASTE."
+    },
+    {
+      "type": "header",
+      "content": "Visuals"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left",
+      "label": "Image Left (Terra Andes)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_center",
+      "label": "Image Center (Circle)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Image Right (Manuka)"
+    },
+    {
+      "type": "header",
+      "content": "Table Settings"
+    },
+    {
+      "type": "text",
+      "id": "th_left",
+      "label": "Header Left",
+      "default": "TERRA ANDES HONEY"
+    },
+    {
+      "type": "text",
+      "id": "th_right",
+      "label": "Header Right",
+      "default": "MANUKA HONEY"
+    },
+    {
+       "type": "color",
+       "id": "bg_color",
+       "label": "Background Color",
+       "default": "#FDFAF5"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison_row",
+      "name": "Comparison Row",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text_left",
+          "label": "Left Content",
+          "default": "Real antibacterial activity (APF)"
+        },
+        {
+          "type": "text",
+          "id": "label_center",
+          "label": "Center Label",
+          "default": "What’s Measured"
+        },
+        {
+          "type": "textarea",
+          "id": "text_right",
+          "label": "Right Content",
+          "default": "Chemical markers (MGO, UMF)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison Section",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "comparison_row",
+          "settings": {
+            "text_left": "Real antibacterial activity (APF)",
+            "label_center": "What’s Measured",
+            "text_right": "Chemical markers (MGO, UMF)"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "text_left": "Patagonian Wild Ulmo and Rainforest Wildflowers.",
+            "label_center": "Origin",
+            "text_right": "New Zealand’s manuka bush"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "text_left": "Smooth, floral, balanced",
+            "label_center": "Taste",
+            "text_right": "Strong, medicinal"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "text_left": "Verified through lab inhibition tests",
+            "label_center": "Testing",
+            "text_right": "Based on compounds"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "text_left": "Known for potency and purity",
+            "label_center": "Experience",
+            "text_right": "Known for potency"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  /* --- CONFIGURACIÓN GENERAL --- */
+  .comparison-section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    padding: 60px 20px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    text-align: center;
+  }
+  
+  .comparison-section-{{ section.id }} * {
+    box-sizing: border-box;
+  }
+
+  .comp-title {
+    color: #EBC956;
+    font-size: 48px;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 50px;
+  }
+
+  /* --- ZONA VISUAL --- */
+  .comp-visual-area {
+    display: flex;
+    justify-content: center;
+    /* Alineamos al centro verticalmente, luego ajustamos el derecho manual */
+    align-items: center; 
+    max-width: 1100px; /* Aumentamos ancho total para que quepan los frascos grandes */
+    margin: 0 auto 60px auto;
+  }
+
+  /* Contenedores base */
+  .visual-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  /* --- FRASCOS (+20% Tamaño) --- */
+  /* Antes max-width: 260px -> Ahora aprox 315px */
+  .jar-left, .jar-right {
+    flex: 1.2; /* Toman más espacio que el círculo */
+  }
+  
+  .jar-left img, .jar-right img {
+    width: 100%;
+    max-width: 320px; /* TAMAÑO AUMENTADO */
+    height: auto;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.2)); 
+  }
+
+  /* --- AJUSTE DE ALINEACIÓN FRASCO DERECHO --- */
+  .jar-right {
+    /* Esto empuja el frasco blanco hacia abajo para alinearlo con el oscuro */
+    margin-top: 50px; 
+  }
+
+  /* --- CÍRCULO CENTRAL (Más pequeño en proporción) --- */
+  .circle-center {
+    flex: 0.9; /* Toma menos espacio */
+    z-index: 2;
+    margin: 0 -30px; /* Más superposición porque los frascos son más grandes */
+  }
+
+  .circle-center img {
+    width: 100%;
+    max-width: 260px; /* Mantenemos tamaño original, así los frascos se ven gigantes a su lado */
+    height: auto;
+  }
+
+
+  /* --- TABLA COMPARATIVA (Sin cambios) --- */
+  .comp-table-container { max-width: 1100px; margin: 0 auto; }
+  .table-headers {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 15px; font-weight: 900; font-size: 24px; color: #222; text-transform: uppercase;
+  }
+  .th-left, .th-right { flex: 1; } .th-spacer { width: 160px; }
+  .comp-row { display: flex; align-items: stretch; margin-bottom: 10px; font-size: 15px; }
+  .bar-left, .bar-right {
+    background-color: #EBC956; color: #222; flex: 1; display: flex;
+    align-items: center; justify-content: center; padding: 15px 20px; font-weight: 500;
+  }
+  .bar-left { border-radius: 10px 0 0 10px; } .bar-right { border-radius: 0 10px 10px 0; }
+  .label-center {
+    background-color: #242424; color: #fff; width: 160px; flex-shrink: 0; display: flex;
+    align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+    text-transform: uppercase; margin: 0 2px; border-radius: 4px;
+  }
+
+  /* --- RESPONSIVE (MÓVIL) --- */
+  @media (max-width: 768px) {
+    .comparison-section-{{ section.id }} {
+        padding: 40px 15px;
+    }
+    
+    .comp-title { 
+        font-size: 28px; 
+        margin-bottom: 30px;
+    }
+    
+    /* ZONA VISUAL */
+    .comp-visual-area {
+        margin-bottom: 40px;
+        /* Allow closer overlap */
+        transform: scale(0.9);
+        width: 100%;
+        margin-left: -5%; /* slight negative margin to center the scaled group */
+        width: 110%;
+    }
+    
+    .jar-left img, .jar-right img { 
+        max-width: 130px; 
+    }
+    .circle-center img { 
+        max-width: 90px; 
+    }
+    .circle-center { 
+        margin: 0 -25px; 
+    }
+    .jar-right { 
+        margin-top: 30px; 
+    }
+
+    /* TABLA -> TARJETAS */
+    .table-headers { 
+        display: none; /* Hide headers */
+    } 
+
+    .comp-table-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .comp-row { 
+        flex-direction: column; 
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        overflow: hidden;
+        border: 1px solid #eee;
+        margin-bottom: 0;
+    }
+
+    .label-center {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+        padding: 8px;
+        font-size: 13px;
+        order: -1; /* Header on top */
+        background-color: #333;
+    }
+
+    .bar-left, .bar-right { 
+        width: 100%;
+        border-radius: 0;
+        padding: 15px;
+        font-size: 14px;
+        text-align: left;
+        justify-content: flex-start;
+        background: transparent;
+    }
+    
+    .bar-left {
+        border-bottom: 1px solid #eee;
+        position: relative;
+    }
+    
+    /* Add labels inside the cards */
+    .bar-left::before {
+        content: "{{ section.settings.th_left }}";
+        display: block;
+        font-weight: 800;
+        font-size: 10px;
+        color: #999;
+        margin-right: 10px;
+        min-width: 80px;
+    }
+    
+    .bar-right::before {
+        content: "{{ section.settings.th_right }}";
+        display: block;
+        font-weight: 800;
+        font-size: 10px;
+        color: #999;
+        margin-right: 10px;
+        min-width: 80px;
+    }
+    
+    .bar-left, .bar-right {
+        display: flex;
+        align-items: baseline;
+    }
+  }
+</style>
+
+<div class="comparison-section-{{ section.id }}">
+  
+  <div class="comp-header">
+    <h2 class="comp-title">
+      {{ section.settings.title | newline_to_br }}
+    </h2>
+  </div>
+
+  <div class="comp-visual-area">
+    
+    <div class="visual-item jar-left">
+      {% if section.settings.image_left %}
+        <img src="{{ section.settings.image_left | img_url: '600x' }}" alt="Left Jar">
+      {% else %}
+        <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Grupo_50_2x_6ba21433-4ada-4c1e-be38-f699101d0c3e.png?v=1764285861" alt="Terra Andes Honey Jar">
+      {% endif %}
+    </div>
+
+    <div class="visual-item circle-center">
+      {% if section.settings.image_center %}
+        <img src="{{ section.settings.image_center | img_url: '400x' }}" alt="Comparison Circle">
+      {% else %}
+        <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Grupo_51_2x_645208b0-91e2-4a23-96c5-447f9eb8e173.png?v=1764285853" alt="Comparison Circle">
+      {% endif %}
+    </div>
+
+    <div class="visual-item jar-right">
+      {% if section.settings.image_right %}
+        <img src="{{ section.settings.image_right | img_url: '600x' }}" alt="Right Jar">
+      {% else %}
+        <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Gemini_Gehhnerated_Image_g8efoqg8efoqg8ef_2x_d2f5427d-1128-4c29-bb69-3b248802e806.png?v=1764285870" alt="Manuka Honey Jar">
+      {% endif %}
+    </div>
+
+  </div>
+
+  <div class="comp-table-container">
+    <div class="table-headers">
+      <div class="th-left">{{ section.settings.th_left }}</div>
+      <div class="th-spacer"></div>
+      <div class="th-right">{{ section.settings.th_right }}</div>
+    </div>
+    
+    {% for block in section.blocks %}
+    <div class="comp-row">
+      <div class="bar-left">{{ block.settings.text_left | newline_to_br }}</div>
+      <div class="label-center">{{ block.settings.label_center }}</div>
+      <div class="bar-right">{{ block.settings.text_right | newline_to_br }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>

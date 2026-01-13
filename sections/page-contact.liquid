@@ -1,0 +1,234 @@
+<style>
+  /* Custom Constraint to prevent full-width stretching on large screens */
+  .apf-contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 15px;
+      padding-right: 15px;
+  }
+  
+  .apf-contact-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 60px;
+    text-transform: uppercase;
+    color: #000;
+    margin-bottom: 40px;
+    margin-top: 20px;
+  }
+  
+  /* Form Styles */
+  .apf-contact-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+  }
+  
+  .apf-contact-input {
+    border: 1px solid #ddd;
+    border-radius: 10px; /* Rounded corners */
+    padding: 12px 15px;
+    width: 100%;
+    margin-bottom: 20px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    box-shadow: none;
+    background-color: #fff;
+  }
+  .apf-contact-input:focus {
+      border-color: #aaa;
+  }
+  
+  .apf-contact-btn {
+    background-color: #E5BE3C; /* Gold */
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 40px;
+    font-weight: 700;
+    text-transform: none;
+    font-size: 16px;
+    float: right;
+    cursor: pointer;
+    transition: opacity 0.3s;
+  }
+  .apf-contact-btn:hover {
+      opacity: 0.9;
+      color: #fff;
+  }
+  
+  /* Right Side Info Styles */
+  .apf-info-group {
+      margin-bottom: 30px;
+  }
+  .apf-info-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 24px; /* Larger */
+      color: #E5BE3C;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      line-height: 1.2;
+  }
+  .apf-info-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: #333;
+      font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+      .apf-contact-title { font-size: 40px; }
+      .apf-contact-btn { float: none; width: 100%; }
+      .apf-info-side { margin-top: 50px; }
+      .apf-contact-container { padding-left: 20px; padding-right: 20px; } /* More buffer on mobile */
+  }
+</style>
+
+<!-- Replaced 'container' class with custom centered container div to control width better -->
+<div class="apf-contact-container pb-5">
+  
+  <!-- Removed duplicate breadcrumb inclusion -->
+  
+  <div class="row">
+    <div class="col-12">
+        <h1 class="apf-contact-title">CONTACT</h1>
+    </div>
+  </div>
+
+  <div class="row">
+    
+    <!-- Left Column: Form -->
+    <div class="col-lg-8 col-md-7 pr-lg-5">
+       {%- form 'contact' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-success">
+              {{ 'contact.form.post_success' | t }}
+            </p>
+          {%- endif -%}
+          {{ form.errors | default_errors }}
+          
+          <div class="row">
+             <div class="col-md-6">
+                <label for="ContactFormName" class="apf-contact-label">{{ 'contact.form.name' | t }}</label>
+                <input type="text" id="ContactFormName" name="contact[name]" class="apf-contact-input" value="{% if form[name] %}{{ form[name] }}{% elsif customer %}{{ customer.name }}{% endif %}">
+             </div>
+             <div class="col-md-6">
+                <label for="ContactFormPhone" class="apf-contact-label">{{ 'contact.form.phone' | t }}</label>
+                <input type="tel" id="ContactFormPhone" name="contact[phone]" class="apf-contact-input" pattern="[0-9\-]*" value="{% if form[phone] %}{{ form[phone] }}{% elsif customer %}{{ customer.phone }}{% endif %}">
+             </div>
+          </div>
+          
+          <div class="row">
+             <div class="col-md-6">
+                <label for="ContactFormEmail" class="apf-contact-label">E-Mail</label>
+                <input type="email" id="ContactFormEmail" name="contact[email]" class="apf-contact-input" autocorrect="off" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+             </div>
+             <div class="col-md-6">
+                <label for="ContactFormAddress" class="apf-contact-label">Address</label>
+                <input type="text" id="ContactFormAddress" name="contact[address]" class="apf-contact-input">
+             </div>
+          </div>
+          
+          <div class="row">
+             <div class="col-12">
+                <label for="ContactFormMessage" class="apf-contact-label">{{ 'contact.form.message' | t }}</label>
+                <textarea rows="8" id="ContactFormMessage" name="contact[body]" class="apf-contact-input" style="height: 150px;">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+             </div>
+          </div>
+          
+          <div class="row">
+             <div class="col-12 clearfix">
+                 <input type="submit" class="apf-contact-btn" value="Send">
+             </div>
+          </div>
+
+       {%- endform -%}
+    </div>
+    
+    <!-- Right Column: Info -->
+    <div class="col-lg-4 col-md-5 pl-lg-5 apf-info-side">
+        <div style="padding-top: 30px;"> <!-- Push down slightly to align or stand out -->
+           
+           {% if section.blocks.size > 0 %}
+             {% for block in section.blocks %}
+               <div class="apf-info-group">
+                  <div class="apf-info-title">{{ block.settings.title }}</div>
+                  <div class="apf-info-value">{{ block.settings.text }}</div>
+               </div>
+             {% endfor %}
+           {% else %}
+             <!-- Default Content if no blocks defined -->
+             <div class="apf-info-group">
+                <div class="apf-info-title">PHONE/WHATSAPP:</div>
+                <div class="apf-info-value">56 9 7216 8340</div>
+             </div>
+             <div class="apf-info-group">
+                <div class="apf-info-title">MAIL:</div>
+                <div class="apf-info-value">Miel@Terraandes.Cl</div>
+             </div>
+             <div class="apf-info-group">
+                <div class="apf-info-title">WECHAT ID:</div>
+                <div class="apf-info-value">Jpmolinao</div>
+             </div>
+           {% endif %}
+
+        </div>
+    </div>
+    
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact Page APF",
+  "settings": [
+     {
+       "type": "header",
+       "content": "Custom APF Design"
+     }
+  ],
+  "blocks": [
+    {
+      "type": "contact_info",
+      "name": "Contact Info Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (Gold)",
+          "default": "PHONE/WHATSAPP:"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Content",
+          "default": "56 9 7216 8340"
+        }
+      ]
+    }
+  ],
+  "presets": [
+     {
+        "name": "Contact Page",
+        "blocks": [
+           {
+             "type": "contact_info",
+             "settings": { "title": "PHONE/WHATSAPP:", "text": "56 9 7216 8340" }
+           },
+           {
+             "type": "contact_info",
+             "settings": { "title": "MAIL:", "text": "Miel@Terraandes.Cl" }
+           },
+           {
+             "type": "contact_info",
+             "settings": { "title": "WECHAT ID:", "text": "Jpmolinao" }
+           }
+        ]
+     }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,288 @@
+
+<style>
+  .apf-compare-section {
+    padding: 60px 0;
+    background-color: #FEFFF8;
+    font-family: 'Inter', sans-serif;
+  }
+  .apf-compare-title {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+    color: #EBC03E;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 50px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Layout for Images */
+  .apf-compare-images {
+     display: flex;
+     justify-content: center;
+     margin-bottom: 40px;
+     position: relative;
+     align-items: stretch; /* Make all cols full height */
+  }
+  .apf-image-col {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0; /* allows shrinking */
+    padding: 0 10px;
+  }
+
+  .apf-comp-prod-img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .apf-comp-center-circle {
+    background-color: #222;
+    color: #EBC03E;
+    border-radius: 50%;
+    width: 250px;
+    height: 250px;
+    flex: 0 0 250px; /* Non-flexible */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    margin: 0 20px; /* Reduced margin */
+    z-index: 2;
+    align-self: center; /* Keep circle in middle */
+  }
+  .apf-comp-center-text {
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    font-size: 20px;
+  }
+  .apf-comp-center-text span {
+    color: #fff; /* "Both share similarities" */
+    display: block;
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+  
+  /* Comparison Table */
+  .apf-comp-table {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Space between rows */
+  }
+  
+  .apf-comp-header-row th {
+    font-size: 24px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    padding-bottom: 20px;
+    width: 40%;
+  }
+  .apf-comp-header-row th.spacer {
+    width: 20%;
+  }
+  
+  /* Row Styles */
+  .apf-comp-row td {
+     padding: 15px;
+     font-size: 14px;
+     font-weight: 500;
+     vertical-align: middle;
+  }
+  
+  .apf-cell-left, .apf-cell-right {
+    background-color: #EBC03E; /* Gold */
+    color: #333; /* Dark text */
+    text-align: center;
+    border-radius: 5px;
+  }
+  /* Left side rounded corners */
+  .apf-cell-left {
+     border-top-right-radius: 0;
+     border-bottom-right-radius: 0;
+  }
+  /* Right side rounded corners */
+  .apf-cell-right {
+     border-top-left-radius: 0;
+     border-bottom-left-radius: 0;
+  }
+
+  .apf-cell-center {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    width: 180px;
+    text-transform: capitalize;
+    /* Center piece styling */
+     border-radius: 0; 
+  }
+  
+  .apf-comp-footer {
+    text-align: center;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 18px;
+    margin-top: 40px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 768px) {
+    .apf-compare-images { flex-direction: column; gap: 20px; align-items: center;}
+    .apf-image-col { align-items: center; } /* Keep images centered on mobile */
+    .apf-comp-center-circle { margin: 20px 0; width: 200px; height: 200px; font-size: 16px;}
+    .apf-comp-header-row { display: none; } /* Hide headers on mobile if needed, or stack */
+    .apf-comp-table { display: block; }
+    .apf-comp-row { display: flex; flex-direction: column; margin-bottom: 20px; border: 1px solid #ddd; padding: 10px;}
+    .apf-cell-center { width: 100%; margin: 5px 0; background: #000; color: #fff; border-radius: 5px;}
+    .apf-cell-left, .apf-cell-right { width: 100%; border-radius: 5px; margin: 5px 0; background: #f4e8ba;}
+  }
+
+  /* Desktop Alignment Fix */
+  @media (min-width: 769px) {
+    .apf-image-col {
+        align-items: flex-end; /* Align bottles to bottom "shelf" */
+        padding-bottom: 10px; /* Slight lift */
+    }
+  }
+</style>
+
+<section class="apf-compare-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <h2 class="apf-compare-title">{{ section.settings.title }}</h2>
+        
+        <div class="apf-compare-images">
+           <div class="apf-image-col">
+             {% if section.settings.image_left != blank %}
+               <img src="{{ section.settings.image_left | img_url: '400x' }}" class="apf-comp-prod-img" style="width: {{ section.settings.image_left_width }}%;" alt="Terra Andes">
+             {% else %}
+               <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/product-main.png" class="apf-comp-prod-img" style="width: {{ section.settings.image_left_width }}%;" alt="Placeholder">
+             {% endif %}
+           </div>
+           
+           <div class="apf-comp-center-circle">
+             <div class="apf-comp-center-text">
+               <span>BOTH SHARE SIMILARITIES,</span>
+               ONLY ONE HAS THE AWARDS.
+             </div>
+           </div>
+           
+           <div class="apf-image-col">
+             {% if section.settings.image_right != blank %}
+               <img src="{{ section.settings.image_right | img_url: '400x' }}" class="apf-comp-prod-img" style="width: {{ section.settings.image_right_width }}%;" alt="Manuka">
+             {% else %}
+               <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/product-manuka.png" class="apf-comp-prod-img" style="width: {{ section.settings.image_right_width }}%;" alt="Placeholder">
+             {% endif %}
+           </div>
+        </div>
+        
+        <table class="apf-comp-table">
+          <thead>
+            <tr class="apf-comp-header-row">
+               <th>TERRA ANDES HONEY</th>
+               <th class="spacer"></th>
+               <th>MANUKA HONEY</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for block in section.blocks %}
+            <tr class="apf-comp-row">
+              <td class="apf-cell-left">{{ block.settings.left_text }}</td>
+              <td class="apf-cell-center">{{ block.settings.center_label }}</td>
+              <td class="apf-cell-right">{{ block.settings.right_text }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="apf-comp-footer">
+          {{ section.settings.footer_text }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About APF Comparison",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Main Title",
+      "default": "SIMILAR PROPERTIES AS MANUKA, MUCH BETTER TASTE."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left",
+      "label": "Left Image (Terra Andes)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Right Image (Manuka/Other)"
+    },
+    {
+      "type": "range",
+      "id": "image_left_width",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Left Image Width",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "image_right_width",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Right Image Width",
+      "default": 30
+    },
+    {
+      "type": "textarea",
+      "id": "footer_text",
+      "label": "Footer Text",
+      "default": "BOTH SHARE ANTIBACTERIAL STRENGTH.<br>ONLY ONE COMES FROM PATAGONIA, ONLY ONE TASTES THIS GOOD."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison Row",
+      "settings": [
+        { "type": "text", "id": "center_label", "label": "Center Label (Where)", "default": "What's Measured" },
+        { "type": "textarea", "id": "left_text", "label": "Left Content", "default": "Real antibacterial activity (APF)" },
+        { "type": "textarea", "id": "right_text", "label": "Right Content", "default": "Chemical markers (MGO, UMF)" }
+      ]
+    }
+  ],
+    "presets": [
+    {
+       "name": "About APF Comparison",
+       "category": "Custom",
+       "blocks": [
+          { "type": "row", "settings": { "center_label": "What's Measured", "left_text": "Real antibacterial activity (APF)", "right_text": "Chemical markers (MGO, UMF)" }},
+          { "type": "row", "settings": { "center_label": "Origin", "left_text": "Patagonian Wild Ulmo and Rainforest Wildflowers.", "right_text": "New Zealand's manuka bush" }},
+          { "type": "row", "settings": { "center_label": "Taste", "left_text": "Smooth, floral, balanced", "right_text": "Strong, medicinal" }}
+       ]
+    }
+  ]
+}
+{% endschema %}

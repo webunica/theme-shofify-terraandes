@@ -1,0 +1,1128 @@
+{%- comment -%}
+  Hero Awarded Slider
+  Section capable of displaying a responsive slider with premium aesthetic.
+  Supports desktop/mobile images, badges, gold accents, and accessibility features.
+{%- endcomment -%}
+
+<style>
+  /* Base Layout & Variables */
+  #shopify-section-{{ section.id }} {
+    --section-height-desktop: {{ section.settings.height_desktop }}px;
+    --section-height-mobile: {{ section.settings.height_mobile }}px;
+    --padding-top-desktop: {{ section.settings.padding_top }}px;
+    --padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --section-bg-color: {{ section.settings.bg_color }};
+    --section-bg-color: {{ section.settings.bg_color }};
+    --spotlight-intensity: {{ section.settings.spotlight_intensity }}%;
+    --heading-offset-mobile: {{ section.settings.heading_offset_mobile }}%;
+    --heading-offset-desktop: {{ section.settings.heading_offset_desktop }}%;
+    --image-margin-top-desktop: {{ section.settings.image_margin_top_desktop }}px;
+    --gold-color: #D4AF37; /* Default gold, can be tweaked */
+    --text-color: #ffffff;
+    --nav-color: #ffffff;
+
+    /* Typography Variables */
+    --font-size-headline-mobile: {{ section.settings.font_headline_mobile }}px;
+    --font-size-headline-desktop: {{ section.settings.font_headline_desktop }}px;
+    --font-weight-headline: {{ section.settings.font_headline_weight }};
+    
+    --font-size-eyebrow-mobile: {{ section.settings.font_eyebrow_mobile }}px;
+    --font-size-eyebrow-desktop: {{ section.settings.font_eyebrow_desktop }}px;
+    --font-weight-eyebrow: {{ section.settings.font_eyebrow_weight }};
+    
+    --font-size-claim: {{ section.settings.font_claim }}px;
+    --font-size-button: {{ section.settings.font_button }}px;
+
+    /* Background Images Logic: Fallback to desktop if mobile not set, or none */
+    {%- assign bg_mobile_url = 'none' -%}
+    {%- if section.settings.bg_image_mobile != blank -%}
+      {%- assign bg_mobile_url = section.settings.bg_image_mobile | image_url: width: 1000 | prepend: 'url(' | append: ')' -%}
+    {%- elsif section.settings.bg_image_desktop != blank -%}
+      {%- assign bg_mobile_url = section.settings.bg_image_desktop | image_url: width: 1000 | prepend: 'url(' | append: ')' -%}
+    {%- endif -%}
+
+    {%- assign bg_desktop_url = 'none' -%}
+    {%- if section.settings.bg_image_desktop != blank -%}
+      {%- assign bg_desktop_url = section.settings.bg_image_desktop | image_url: width: 2200 | prepend: 'url(' | append: ')' -%}
+    {%- endif -%}
+
+    --bg-image-mobile: {{ bg_mobile_url }};
+    --bg-image-desktop: {{ bg_desktop_url }};
+    
+    /* Transparent Header Fix */
+    {% if section.settings.enable_overlap %}
+      margin-top: -{{ section.settings.overlap_height }}px;
+      position: relative;
+      z-index: 0; 
+    {% endif %}
+  }
+
+  .hero-awarded-slider {
+    position: relative;
+    width: 100%;
+    background-color: var(--section-bg-color);
+    
+    /* Layered Background: Gradient Overlay + Image */
+    background-image: 
+      radial-gradient(circle at center, rgba(255,255,255, calc(var(--spotlight-intensity) * 0.01)) 0%, rgba(0,0,0,0) 70%),
+      var(--bg-image-mobile);
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    overflow: hidden;
+    color: var(--text-color);
+    padding-top: var(--padding-top-mobile); /* Mobile Default */
+    
+    {% if section.settings.enable_overlap %}
+      padding-top: {{ section.settings.overlap_height | plus: section.settings.padding_top_mobile }}px; /* Add extra padding on top of overlap */
+    {% endif %}
+  }
+
+  @media screen and (min-width: 990px) {
+    .hero-awarded-slider {
+      height: var(--section-height-desktop);
+      background-image: 
+        radial-gradient(circle at center, rgba(255,255,255, calc(var(--spotlight-intensity) * 0.01)) 0%, rgba(0,0,0,0) 70%),
+        var(--bg-image-desktop);
+      padding-top: var(--padding-top-desktop);
+      
+      {% if section.settings.enable_overlap %}
+        padding-top: {{ section.settings.overlap_height | plus: section.settings.padding_top }}px;
+      {% endif %}
+    }
+  }
+
+  /* If images are missing, ensure gradient blends to bg color (fallback) */
+  .hero-awarded-slider.no-image-bg {
+    background: radial-gradient(circle at center, rgba(255,255,255, calc(var(--spotlight-intensity) * 0.01)) 0%, var(--section-bg-color) 70%);
+  }
+
+  .has-wrapper {
+    position: relative;
+    width: 100%;
+    height: var(--section-height-mobile);
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 990px) {
+    .has-wrapper {
+      height: 100%; /* Fill the desktop height set on container */
+    }
+  }
+
+  /* Slider Track */
+  .has-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+  }
+
+  /* Slide Item */
+  .has-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    box-sizing: border-box;
+  }
+  
+  @media screen and (max-width: 989px) {
+    .has-slide {
+      justify-content: flex-start; /* Align to top so padding determines position */
+      padding-top: var(--padding-top-mobile, 20px); /* Use the variable */
+    }
+  }
+
+  /* Content Layout - Desktop horizontal logic */
+  .has-content-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile default */
+    width: 100%;
+    height: 100%;
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  @media screen and (min-width: 990px) {
+    .has-content-grid {
+      grid-template-columns: 1fr 1.5fr 1fr; /* Left (Badges/Claim), Center (Img), Right (CTA) */
+      grid-template-rows: auto 1fr; /* Top Headline, Bottom Content */
+      align-items: center;
+    }
+  }
+
+  /* Headline - Spans full width on desktop top */
+  .has-header-area {
+    text-align: center;
+    margin-bottom: 1rem;
+    position: relative;
+    top: var(--heading-offset-mobile);
+    z-index: 3; /* Mobile: Ensure it is visible */
+  }
+  
+  @media screen and (min-width: 990px) {
+    .has-header-area {
+      grid-column: 1 / -1;
+      grid-row: 1 / span 3; /* Span full height */
+      margin-bottom: 0;
+      padding-top: 0;
+      top: var(--heading-offset-desktop);
+      z-index: 1; /* Desktop: Behind Image */
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* Center Vertically */
+      align-items: flex-start; /* Align children (Eyebrow/Headline) to the left relative to each other */
+      width: fit-content;      /* Shrink width to content so we can center the whole block */
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      pointer-events: none;
+    }
+  }
+
+  .has-eyebrow {
+    text-transform: uppercase;
+    font-size: var(--font-size-eyebrow-mobile);
+    font-weight: var(--font-weight-eyebrow);
+    letter-spacing: 0.2em;
+    opacity: 0.8;
+    margin-bottom: 0rem;
+  }
+  
+  @media screen and (min-width: 990px) {
+     .has-eyebrow {
+        font-size: var(--font-size-eyebrow-desktop);
+     }
+  }
+
+  .has-headline {
+    font-size: var(--font-size-headline-mobile);
+    font-weight: var(--font-weight-headline);
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.02em;
+    {% if section.settings.use_inter_font %}
+      font-family: 'Inter', sans-serif;
+    {% endif %}
+  }
+
+  @media screen and (min-width: 990px) {
+    .has-headline { font-size: var(--font-size-headline-desktop); }
+  }
+
+  /* Product Image - Center */
+  .has-image-area {
+    position: relative;
+    width: 100%;
+    height: 50%; /* Mobile height share */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  @media screen and (min-width: 990px) {
+    .has-image-area {
+      grid-column: 2;
+      grid-row: 1 / span 3; /* Overlap with header */
+      height: 100%;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+      margin-top: var(--image-margin-top-desktop); /* Push image down */
+      z-index: 5; /* Above Header */
+      pointer-events: none; 
+    }
+    
+    /* Ensure image itself catches events if needed, but area passes */
+    .has-product-img { pointer-events: auto; }
+  }
+
+  .has-product-img {
+    width: var(--img-width-mobile, 100%);
+    max-width: none; /* Allow scaling beyond container if needed, or handle via object-fit */
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.8s ease-out 0.2s, transform 0.8s ease-out 0.2s;
+  }
+  
+  @media screen and (min-width: 990px) {
+    .has-product-img {
+      width: var(--img-width-desktop, 100%);
+    }
+  }
+  
+  .has-slide.is-active .has-product-img {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Left Area: Badges & Claim */
+  .has-info-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  @media screen and (min-width: 990px) {
+    .has-info-area {
+      grid-column: 1;
+      grid-row: 2;
+      align-items: flex-start;
+      text-align: left;
+      padding-left: 2rem;
+      height: 100%;
+      justify-content: flex-end;
+      padding-bottom: 4rem; /* Match action area padding */
+    }
+  }
+
+  /* Badges */
+  .has-badges {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 1fr); /* Mobile grid */
+    gap: 15px;
+    align-items: center;
+  }
+
+  @media screen and (min-width: 990px) {
+    .has-badges {
+      display: flex;
+      flex-wrap: wrap; /* Desktop flex */
+      justify-content: flex-start;
+    }
+  }
+
+  .has-badge-img {
+    width: var(--badge-width-mobile, 60px);
+    height: auto;
+    object-fit: contain;
+    display: block; /* Ensure image respects width */
+    max-width: 100%;
+  }
+
+  .has-badges picture {
+    display: block;
+    width: var(--badge-width-mobile, 60px); /* Apply width to picture too just in case */
+  }
+  
+  @media screen and (min-width: 990px) {
+    .has-badge-img {
+        width: var(--badge-width-desktop, 60px);
+    }
+  }
+
+  /* Claim */
+  .has-claim {
+    font-size: var(--font-size-claim);
+    line-height: 1.4;
+    max-width: 300px;
+  }
+  
+  .has-claim strong {
+    color: var(--gold-color);
+    font-weight: 700;
+  }
+
+  /* Right Area: CTA */
+  .has-action-area {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  @media screen and (min-width: 990px) {
+    .has-action-area {
+      grid-column: 3;
+      grid-row: 2;
+      justify-content: flex-end;
+      align-items: flex-end; /* Bottom right */
+      height: 100%;
+      padding-bottom: 4rem; /* Align somewhat with image bottom or design preference */
+      padding-right: 2rem;
+    }
+  }
+
+  /* Button */
+  .has-btn {
+    display: inline-block;
+    background-color: var(--gold-color);
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 12px 32px;
+    border-radius: 50px;
+    transition: background 0.3s, transform 0.2s;
+    font-size: var(--font-size-button);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .has-btn:hover {
+    background-color: #f0c952;
+    transform: translateY(-2px);
+  }
+
+  /* Controls */
+  .has-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 10;
+    pointer-events: none;
+  }
+  
+  .has-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    transition: all 0.3s;
+    pointer-events: auto;
+  }
+  
+  .has-dot.is-active {
+    background: var(--gold-color);
+    transform: scale(1.2);
+  }
+
+  .has-arrow {
+    position: absolute;
+    top: 50%; /* Center vertically for arrows usually */
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--nav-color);
+    cursor: pointer;
+    z-index: 10;
+    padding: 10px;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+    display: none; /* Hidden on mobile usually unless requested */
+  }
+  
+  @media screen and (min-width: 768px) {
+    .has-arrow { display: block; }
+  }
+
+  .has-arrow:hover { opacity: 1; }
+  .has-arrow--prev { left: 10px; }
+  .has-arrow--next { right: 10px; }
+  
+  .has-arrow svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Utility */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<div id="shopify-section-{{ section.id }}" 
+     class="hero-awarded-slider {% if section.settings.bg_image_desktop == blank and section.settings.bg_image_mobile == blank %}no-image-bg{% endif %}" 
+     aria-roledescription="carousel" 
+     aria-label="{{ section.settings.accessibility_label | default: 'Slideshow' }}">
+  
+  {% if section.blocks.size > 0 %}
+    <div class="has-wrapper" id="Slider-{{ section.id }}">
+      <div class="has-track" data-slider-track>
+        {% for block in section.blocks %}
+          <div class="has-slide {% if forloop.first %}is-active{% endif %}" 
+               id="Slide-{{ section.id }}-{{ forloop.index }}"
+               data-index="{{ forloop.index0 }}"
+               style="--img-width-mobile: {{ block.settings.image_width_mobile }}%; --img-width-desktop: {{ block.settings.image_width_desktop }}%;"
+               {{ block.shopify_attributes }}
+               role="group" 
+               aria-roledescription="slide" 
+               aria-label="{{ forloop.index }} of {{ section.blocks.size }}">
+            
+            <div class="has-content-grid">
+              
+              <!-- HEADER AREA: Eyebrow + Headline -->
+              <div class="has-header-area">
+                {% if block.settings.eyebrow != blank %}
+                  <div class="has-eyebrow">{{ block.settings.eyebrow }}</div>
+                {% endif %}
+                {% if block.settings.heading != blank %}
+                  <h2 class="has-headline" style="color: {{ block.settings.heading_color }}">
+                    {{ block.settings.heading | newline_to_br }}
+                  </h2>
+                {% endif %}
+              </div>
+
+              <!-- INFO AREA: Badges + Claim -->
+              <div class="has-info-area">
+                <div class="has-badges" style="--badge-width-mobile: {{ block.settings.badge_width_mobile }}px; --badge-width-desktop: {{ block.settings.badge_width_desktop }}px;">
+                  {% assign badge_desktop = block.settings.badge_image %}
+                  {% assign badge_mobile = block.settings.badge_image_mobile | default: badge_desktop %}
+                  
+                  {% if badge_desktop != blank %}
+                    <picture>
+                      <source media="(min-width: 990px)" srcset="{{ badge_desktop | image_url: width: 600 }}">
+                      {{ badge_mobile | image_url: width: 400 | image_tag: loading: 'lazy', class: 'has-badge-img', alt: badge_desktop.alt }}
+                    </picture>
+                  {% endif %}
+                </div>
+                
+                {% if block.settings.claim_1 != blank or block.settings.claim_2 != blank %}
+                  <div class="has-claim">
+                    {% if block.settings.claim_1 != blank %}
+                      <div class="has-claim-line">{{ block.settings.claim_1 }}</div>
+                    {% endif %}
+                    {% if block.settings.claim_2 != blank %}
+                      <div class="has-claim-line">{{ block.settings.claim_2 }}</div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+
+              <!-- IMAGE AREA: Product Image -->
+              <div class="has-image-area">
+                {% assign mobile_image = block.settings.image_mobile | default: block.settings.image_desktop %}
+                {% assign desktop_image = block.settings.image_desktop %}
+                
+                <picture>
+                  {% if desktop_image %}
+                    <source media="(min-width: 768px)" srcset="{{ desktop_image | image_url: width: 1200 }}">
+                  {% endif %}
+                  {% if mobile_image %}
+                    {% if forloop.first %}
+                      {{ mobile_image | image_url: width: 800 | image_tag: loading: 'eager', class: 'has-product-img', alt: block.settings.alt_text }}
+                    {% else %}
+                      {{ mobile_image | image_url: width: 800 | image_tag: loading: 'lazy', class: 'has-product-img', alt: block.settings.alt_text }}
+                    {% endif %}
+                  {% else %}
+                     {{ 'product-1' | placeholder_svg_tag: 'has-product-img' }}
+                  {% endif %}
+                </picture>
+              </div>
+
+              <!-- ACTION AREA: CTA -->
+              <div class="has-action-area">
+                {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+                  <a href="{{ block.settings.button_link }}" class="has-btn"
+                     {% if block.settings.open_new_tab %}target="_blank" rel="noopener"{% endif %}
+                     aria-label="{{ block.settings.button_label }}">
+                    {{ block.settings.button_label }}
+                  </a>
+                {% endif %}
+              </div>
+
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Controls -->
+      {% if section.settings.show_arrows and section.blocks.size > 1 %}
+        <button class="has-arrow has-arrow--prev" aria-label="Previous slide" data-prev>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="has-arrow has-arrow--next" aria-label="Next slide" data-next>
+           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      {% endif %}
+
+      {% if section.settings.show_dots and section.blocks.size > 1 %}
+        <div class="has-controls">
+          {% for block in section.blocks %}
+            <button class="has-dot {% if forloop.first %}is-active{% endif %}" 
+                    aria-label="Go to slide {{ forloop.index }}" 
+                    data-slide-to="{{ forloop.index0 }}"
+                    aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+    </div>
+  {% endif %}
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sectionId = "{{ section.id }}";
+    const container = document.getElementById("shopify-section-" + sectionId);
+    if (!container) return;
+    
+    const track = container.querySelector('[data-slider-track]');
+    const slides = container.querySelectorAll('.has-slide');
+    const dots = container.querySelectorAll('.has-dot');
+    const prevBtn = container.querySelector('[data-prev]');
+    const nextBtn = container.querySelector('[data-next]');
+    
+    if (slides.length <= 1) return;
+
+    let currentIndex = 0;
+    let autoplayInterval;
+    const duration = {{ section.settings.autoplay_duration }} * 1000;
+    const isAutoplay = {{ section.settings.autoplay }};
+    const transitionType = "{{ section.settings.transition_type }}"; 
+    
+    // State
+    function goToSlide(index) {
+      if(index < 0) index = slides.length - 1;
+      if(index >= slides.length) index = 0;
+      
+      currentIndex = index;
+      
+      // Update Track Standard Slide
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      
+      // Update Active Class
+      slides.forEach((slide, i) => {
+        if(i === currentIndex) {
+          slide.classList.add('is-active');
+          slide.setAttribute('aria-hidden', 'false');
+        } else {
+          slide.classList.remove('is-active');
+          slide.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Update Dots
+      dots.forEach((dot, i) => {
+        if(i === currentIndex) {
+          dot.classList.add('is-active');
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.classList.remove('is-active');
+          dot.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    // Event Listeners
+    if(nextBtn) nextBtn.addEventListener('click', () => {
+      pauseAutoplay();
+      nextSlide();
+    });
+    
+    if(prevBtn) prevBtn.addEventListener('click', () => {
+      pauseAutoplay();
+      prevSlide();
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        pauseAutoplay();
+        const index = parseInt(e.target.getAttribute('data-slide-to'));
+        goToSlide(index);
+      });
+    });
+
+    // Touch / Swipe
+    let startX = 0;
+    let isDragging = false;
+
+    track.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+      pauseAutoplay();
+    }, {passive: true});
+
+    track.addEventListener('touchend', e => {
+      if(!isDragging) return;
+      const endX = e.changedTouches[0].clientX;
+      const diff = startX - endX;
+      
+      if(Math.abs(diff) > 50) { // Threshold
+        if(diff > 0) nextSlide();
+        else prevSlide();
+      }
+      isDragging = false;
+    });
+
+    // Autoplay
+    function startAutoplay() {
+      if(isAutoplay) {
+        clearInterval(autoplayInterval);
+        autoplayInterval = setInterval(nextSlide, duration);
+      }
+    }
+
+    function pauseAutoplay() {
+      if(isAutoplay) {
+        clearInterval(autoplayInterval);
+      }
+    }
+    
+    if(isAutoplay) {
+      startAutoplay();
+      container.addEventListener('mouseenter', () => clearInterval(autoplayInterval));
+      container.addEventListener('mouseleave', startAutoplay);
+      container.addEventListener('focusin', () => clearInterval(autoplayInterval));
+      container.addEventListener('focusout', startAutoplay);
+    }
+    
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(mediaQuery.matches) {
+       track.style.transition = 'none';
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Hero Awarded Slider",
+  "tag": "section",
+  "class": "section index-section index-section--slideshow",
+  "enabled_on": {
+    "templates": ["*"],
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+       "type": "header",
+       "content": "Transparent Header Support"
+    },
+    {
+       "type": "checkbox",
+       "id": "enable_overlap",
+       "label": "Overlap Start (Pull Up)",
+       "default": false,
+       "info": "Enable this to pull the slider up under the header."
+    },
+    {
+       "type": "range",
+       "id": "overlap_height",
+       "label": "Overlap Height (px)",
+       "min": 0,
+       "max": 200,
+       "step": 5,
+       "default": 100,
+       "info": "Amount of pixels to pull up. Adjust until it fits your header."
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_inter_font",
+      "label": "Use 'Inter' Font for Headline",
+      "default": true
+    },
+    {
+       "type": "range",
+       "id": "font_headline_desktop",
+       "label": "Headline Size (Desktop)",
+       "min": 20,
+       "max": 400,
+       "step": 5,
+       "unit": "px",
+       "default": 70
+    },
+    {
+       "type": "range",
+       "id": "font_headline_mobile",
+       "label": "Headline Size (Mobile)",
+       "min": 16,
+       "max": 150,
+       "step": 2,
+       "unit": "px",
+       "default": 40
+    },
+    {
+       "type": "range",
+       "id": "font_headline_weight",
+       "label": "Headline Weight",
+       "min": 100,
+       "max": 900,
+       "step": 100,
+       "default": 900
+    },
+    {
+       "type": "range",
+       "id": "font_eyebrow_desktop",
+       "label": "Eyebrow Size (Desktop)",
+       "min": 10,
+       "max": 50,
+       "step": 1,
+       "unit": "px",
+       "default": 13
+    },
+    {
+       "type": "range",
+       "id": "font_eyebrow_mobile",
+       "label": "Eyebrow Size (Mobile)",
+       "min": 10,
+       "max": 50,
+       "step": 1,
+       "unit": "px",
+       "default": 12
+    },
+    {
+       "type": "range",
+       "id": "font_eyebrow_weight",
+       "label": "Eyebrow Weight",
+       "min": 100,
+       "max": 900,
+       "step": 100,
+       "default": 400
+    },
+    {
+       "type": "range",
+       "id": "font_claim",
+       "label": "Claim Text Size",
+       "min": 12,
+       "max": 24,
+       "step": 1,
+       "unit": "px",
+       "default": 16
+    },
+    {
+       "type": "range",
+       "id": "font_button",
+       "label": "Button Text Size",
+       "min": 12,
+       "max": 24,
+       "step": 1,
+       "unit": "px",
+       "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "min": 400,
+      "max": 1200,
+      "step": 10,
+      "unit": "px",
+      "label": "Height (Desktop)",
+      "default": 850
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "min": 500,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "label": "Height (Mobile)",
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 100,
+      "unit": "px",
+      "label": "Max Content Width",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top (Desktop)",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "image_margin_top_desktop",
+      "label": "Image Top Margin (Desktop)",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom (Desktop)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 130
+    },
+    {
+      "type": "range",
+      "id": "heading_offset_mobile",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "label": "Headline Offset Y (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_offset_desktop",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "label": "Headline Offset Y (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Appearance & Background"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#1a1a1a"
+    },
+    {
+       "type": "image_picker",
+       "id": "bg_image_desktop",
+       "label": "Background Image (Desktop)"
+    },
+    {
+       "type": "image_picker",
+       "id": "bg_image_mobile",
+       "label": "Background Image (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "spotlight_intensity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Spotlight Intensity (Overlay)",
+      "default": 15,
+      "info": "Opacity of the central 'light' effect over the background."
+    },
+    {
+      "type": "header",
+      "content": "Slider Controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_duration",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Slide Duration",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show Pagination Dots",
+      "default": true
+    },
+    {
+       "type": "text",
+       "id": "accessibility_label",
+       "label": "Accessibility Label",
+       "default": "Featured Awards Slider"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Headings"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow Text",
+          "default": "Award Winning"
+        },
+        {
+           "type": "textarea",
+           "id": "heading",
+           "label": "Headline",
+           "default": "GOLD STANDARD"
+        },
+        {
+           "type": "color",
+           "id": "heading_color",
+           "label": "Headline Color",
+           "default": "#D4AF37"
+        },
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Product Image (Desktop)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Product Image (Mobile)",
+          "info": "Optimized for vertical screens"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "default": "Product Image"
+        },
+        {
+          "type": "range",
+          "id": "image_width_mobile",
+          "label": "Image Scale (Mobile)",
+          "min": 20,
+          "max": 150,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "image_width_desktop",
+          "label": "Image Scale (Desktop)",
+          "min": 20,
+          "max": 150,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "type": "header",
+          "content": "Badges (Awards)"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_image",
+          "label": "Badge Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_image_mobile",
+          "label": "Badge Image (Mobile)"
+        },
+        {
+           "type": "range",
+           "id": "badge_width_mobile",
+           "min": 20,
+           "max": 300,
+           "step": 5,
+           "unit": "px",
+           "label": "Badge Width (Mobile)",
+           "default": 100
+        },
+        {
+           "type": "range",
+           "id": "badge_width_desktop",
+           "min": 20,
+           "max": 500,
+           "step": 10,
+           "unit": "px",
+           "label": "Badge Width (Desktop)",
+           "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Claim & CTA"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "claim_1",
+          "label": "Claim Line 1",
+          "default": "Rated <strong>#1</strong> by experts"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "claim_2",
+          "label": "Claim Line 2",
+          "default": "Best in class performance"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open in new tab",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Awarded Slider",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

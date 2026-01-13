@@ -1,0 +1,38 @@
+/* H1 tag - Force Inter Black */
+h1,
+.h1 {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 900 !important;
+}
+
+/* Force Poppins for Slideshow Luxury Title */
+.luxury-title {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 900 !important;
+}
+
+/* Main Menu Dropdown Customization */
+.site-nav__dropdown,
+.meganav {
+    border-radius: 10px !important;
+    overflow: hidden;
+    /* Ensure content respects the radius */
+}
+
+/* Menu Dropdown Links */
+.site-nav__dropdown a,
+.meganav a,
+.site-nav__dropdown li a,
+.meganav li a,
+.site-nav__item .meganav li a {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    /* Adding weight for better readability */
+}
+
+/* Optional: Add a subtle shadow for better separation if it's white on white/grey */
+.site-nav__dropdown,
+.meganav {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+}

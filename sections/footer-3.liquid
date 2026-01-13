@@ -1,0 +1,293 @@
+<style>
+  /* 1. CONTENEDOR PRINCIPAL */
+  .footer-luxury-wrapper {
+    background-color: #242424; /* Color de fondo solicitado */
+    color: #fff;
+    padding: 80px 5% 40px 5%;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  /* 2. IMAGEN DE FONDO (PANAL DERECHA CON DEGRADADO/MÁSCARA) */
+  .footer-bg-honeycomb {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 45%; /* Ajustamos el ancho */
+    
+    /* IMAGEN DE FONDO SOLICITADA */
+    background-image: url('https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Rectangulo_71_2x_63cbb48d-248b-4093-aa6f-ae131a615418.png?v=1764287855');
+    
+    background-size: cover;
+    background-position: left center; /* Alineado para que se vea bien el panal */
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+
+    /* EFECTO MÁSCARA: Fusión suave hacia el negro */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 40%);
+    mask-image: linear-gradient(to right, transparent 0%, black 40%);
+  }
+
+  /* 3. CONTENIDO (GRID SUPERIOR) */
+  .footer-main-content {
+    position: relative;
+    z-index: 2; /* Texto encima del fondo */
+    display: grid;
+    /* 3 Columnas */
+    grid-template-columns: 1fr 1fr 2fr; 
+    gap: 40px;
+    margin-bottom: 80px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Títulos Dorados */
+  .footer-heading {
+    color: #E5BE3C; /* Dorado de la marca */
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Enlaces */
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer-links li {
+    margin-bottom: 15px;
+  }
+  .footer-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover {
+    color: #E5BE3C;
+  }
+
+  /* 4. COLUMNA DERECHA (Newsletter + Info) */
+  .newsletter-form-wrap {
+    margin-bottom: 40px;
+    max-width: 400px;
+  }
+  
+  .newsletter-input-group {
+    position: relative;
+    border-bottom: 1px solid #777;
+    display: flex;
+    align-items: center;
+    padding-bottom: 10px;
+  }
+  
+  .newsletter-input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 100%;
+    font-size: 15px;
+    outline: none;
+  }
+  .newsletter-input::placeholder { color: #ccc; }
+  
+  .newsletter-submit {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 10px;
+  }
+
+  /* Datos de contacto */
+  .contact-info-block {
+    margin-bottom: 25px;
+  }
+  .contact-label {
+    color: #E5BE3C;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .contact-value {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  /* 5. ZONA INFERIOR (LOGOS) */
+  .footer-bottom-logos {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.05); /* Separador muy sutil */
+  }
+
+  /* Logo Izquierdo (Terra Andes) */
+  .logo-left-terra img {
+    max-width: 220px;
+    height: auto;
+    display: block;
+  }
+
+  /* Logos Derechos (Certificaciones) */
+  .logos-right-certifications img {
+    max-width: 380px;
+    height: auto;
+    display: block;
+  }
+  
+  .copyright-text {
+    width: 100%;
+    text-align: right;
+    font-size: 11px;
+    color: #888;
+    margin-top: 15px;
+  }
+
+  /* RESPONSIVE (MÓVIL) */
+  @media (max-width: 992px) {
+    .footer-main-content {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .footer-bg-honeycomb {
+      width: 100%;
+      opacity: 0.3; /* Más suave en móvil */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
+    }
+    .footer-bottom-logos {
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      text-align: center;
+    }
+    .logos-right-wrapper {
+      text-align: center !important;
+    }
+    .copyright-text {
+      text-align: center;
+    }
+    .logo-left-terra img, .logos-right-certifications img {
+      max-width: 100%;
+    }
+  }
+</style>
+
+<div class="footer-luxury-wrapper">
+  
+  <div class="footer-bg-honeycomb"></div>
+
+  <div class="footer-main-content">
+    
+    <div class="footer-col">
+      <h3 class="footer-heading">ASK</h3>
+      <div class="footer-links">
+        <ul>
+          <li><a href="/pages/shipping">Shipping</a></li>
+          <li><a href="/pages/returns">Returns</a></li>
+          <li><a href="/pages/faq">FAQ</a></li>
+          <li><a href="/pages/privacy-policy">Privacy</a></li>
+          <li><a href="/pages/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">CONNECT</h3>
+      <div class="footer-links">
+        <ul>
+          <li><a href="/pages/contact">Contact us</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Youtube</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">NEWS LETTERS</h3>
+      
+      <div class="newsletter-form-wrap">
+        {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+            <p class="form-success">Thanks for subscribing!</p>
+          {% else %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="newsletter-input-group">
+              <input type="email"
+                name="contact[email]"
+                class="newsletter-input"
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="Email address"
+                autocorrect="off"
+                autocapitalize="off">
+              <button type="submit" class="newsletter-submit" name="commit">
+                &rarr;
+              </button>
+            </div>
+          {% endif %}
+        {% endform %}
+      </div>
+
+      <div class="contact-info-block">
+        <span class="contact-label">PHONE/WHATSAPP:</span>
+        <span class="contact-value">56 9 7216 8340</span>
+      </div>
+
+      <div class="contact-info-block">
+        <span class="contact-label">MAIL:</span>
+        <span class="contact-value">Miel@Terraandes.Cl</span>
+      </div>
+
+      <div class="contact-info-block">
+        <span class="contact-label">WECHAT ID:</span>
+        <span class="contact-value">Jpmolinao</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom-logos">
+    
+    <div class="logo-left-terra">
+      <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Grupo_46_2x_75744fc5-f7f9-4eaf-bb9b-7a85a6142de9.png?v=1764287879" alt="Terra Andes Native Honey">
+    </div>
+
+    <div class="logos-right-wrapper" style="text-align: right;">
+      <div class="logos-right-certifications">
+        <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Grupo_47_2x_f3af9e5f-bb65-4825-b55e-ab153328d4d6.png?v=1764287868" alt="Certifications">
+      </div>
+      <div class="copyright-text">
+        &copy; {{ "now" | date: "%Y" }} Terra Andes, Powered by Shopify
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Footer Luxury",
+  "settings": []
+}
+{% endschema %}

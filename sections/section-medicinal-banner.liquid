@@ -1,0 +1,327 @@
+{% schema %}
+{
+  "name": "Medicinal Banner",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "default": "Raw<br>Delicious<br>Lab-Tested"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "The next step in the evolution of medicinal honey, delivering a wide range of bioactive benefits:"
+    },
+    {
+      "type": "richtext",
+      "id": "footer_note",
+      "label": "Footer Note",
+      "default": "<p>All, with award-winning taste and texture, powered by the <strong>Active Patagonia Factor</strong> (APF).</p>"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAFAF5"
+    },
+    {
+      "type": "range",
+      "id": "bg_size",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Background Image Size",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "bg_position",
+      "label": "Background Image Position",
+      "options": [
+        { "value": "left top", "label": "Left Top" },
+        { "value": "center top", "label": "Center Top" },
+        { "value": "right top", "label": "Right Top" },
+        { "value": "center center", "label": "Center Center" },
+        { "value": "right center", "label": "Right Center" }
+      ],
+      "default": "right top"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Parallax Background Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description",
+          "default": "<p>Keep your <strong>immune system strong</strong></p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Medicinal Banner",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .medicinal-banner-{{ section.id }} {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: {{ section.settings.bg_color }}; 
+    
+    /* Background Image Parallax Logic */
+    {% if section.settings.bg_image != blank %}
+      background-image: url({{ section.settings.bg_image | img_url: '2000x' }});
+    {% else %}
+      background-image: url('https://cdn.shopify.com/s/files/1/0975/7619/0233/files/ChatGPT_Image_26_sept_2025_01_31_04_p.m._2x_ab0cc2ad-b637-43fe-9b2b-c5d9b4f14eb7.png?v=1768154206');
+    {% endif %}
+    background-repeat: no-repeat;
+    background-size: {{ section.settings.bg_size }}%;
+    background-position: {{ section.settings.bg_position }};
+    background-attachment: fixed;
+    
+    color: #1D1D1D;
+    padding: 60px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  /* Disable fixed background on mobile for performance/compatibility */
+  @media (max-width: 768px) {
+    .medicinal-banner-{{ section.id }} {
+      background-attachment: scroll;
+    }
+  }
+
+  .medicinal-banner-{{ section.id }} * {
+    box-sizing: border-box;
+  }
+
+  .medicinal-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  /* Título */
+  .medicinal-banner-{{ section.id }} h2.main-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin: 0 0 30px 0;
+    color: #222;
+    letter-spacing: -1px;
+  }
+
+  .medicinal-banner-{{ section.id }} p.subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+    max-width: 600px;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  /* Grid de Beneficios */
+  .benefits-wrapper {
+    position: relative;
+    margin-bottom: 40px;
+  }
+
+  /* Línea punteada de fondo */
+  .benefits-line {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 66%;
+    height: 1px;
+    border-top: 2px dotted #B0B0B0;
+    z-index: 0;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .benefit-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Círculos Dorados */
+  .icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    
+    /* Sombra máscara para la línea punteada */
+    box-shadow: 0 0 0 10px {{ section.settings.bg_color }};
+  }
+
+  /* SEGURIDAD: Esto asegura que NO aparezca ningún icono de fuente extraño */
+  .icon-circle::before, 
+  .icon-circle:before {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Estilos para la imagen dentro del círculo */
+  .icon-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+  }
+
+  .benefit-text {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .benefit-text p {
+    margin: 0;
+  }
+
+  .benefit-text strong {
+    font-weight: 700;
+    color: #000;
+  }
+
+  .footer-note {
+    font-size: 1.05rem;
+    margin-top: 20px;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  /* Versión Móvil */
+  @media (max-width: 768px) {
+    .medicinal-banner-{{ section.id }} {
+      padding: 50px 20px 40px 20px;
+    }
+
+    .medicinal-banner-{{ section.id }} h2.main-title {
+      font-size: 2.2rem; /* Reduced for better wrapping */
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+    
+    .medicinal-banner-{{ section.id }} p.subtitle {
+        font-size: 1rem;
+        margin-bottom: 40px;
+        line-height: 1.4;
+    }
+    
+    .benefits-grid {
+      grid-template-columns: 1fr;
+      gap: 35px; /* Increase gap to separate items clearly */
+    }
+
+    .benefit-item {
+        flex-direction: row; /* Horizontal alignment for icon + text on mobile is often better */
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .icon-circle {
+       width: 50px;
+       height: 50px;
+       min-width: 50px; /* Prevent shrinking */
+       margin-bottom: 0;
+       margin-right: 20px;
+       box-shadow: none; /* Clean look */
+    }
+
+    .benefits-line {
+      display: none;
+    }
+    
+    .footer-note {
+        margin-top: 30px;
+        font-size: 0.9rem;
+        border-top: 1px solid #e5e5e5;
+        padding-top: 20px;
+    }
+  }
+</style>
+
+<div class="medicinal-banner-{{ section.id }}">
+  <div class="medicinal-content">
+      <h2 class="main-title">
+          {{ section.settings.title | newline_to_br }}
+      </h2>
+
+      <p class="subtitle">
+          {{ section.settings.subtitle | newline_to_br }}
+      </p>
+
+      <div class="benefits-wrapper">
+          <div class="benefits-line"></div>
+
+          <div class="benefits-grid">
+              {% for block in section.blocks %}
+              <div class="benefit-item">
+                  <div class="icon-circle">
+                    {% if block.settings.icon != blank %}
+                      <img src="{{ block.settings.icon | img_url: '120x' }}" alt="{{ block.settings.icon.alt }}" loading="lazy">
+                    {% else %}
+                       <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Grupo_81_2x_82f5b99b-ac86-4e3e-ad15-ee458e33a86b.png?v=1764256549" alt="Benefit icon">
+                    {% endif %}
+                  </div>
+                  <div class="benefit-text">
+                      {{ block.settings.text }}
+                  </div>
+              </div>
+              {% endfor %}
+          </div>
+      </div>
+
+      <div class="footer-note">
+          {{ section.settings.footer_note }}
+      </div>
+  </div>
+</div>

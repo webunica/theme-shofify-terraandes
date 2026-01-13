@@ -1,0 +1,105 @@
+<!-- popup-login.liquid REDESIGN -->
+<div class="modal fade" id="jsLogin" tabindex="-1" role="dialog" aria-hidden="true" style="z-index: 100000;">
+  <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 500px; margin: 0 auto;">
+    <div class="modal-content" style="border-radius: 10px; border: none; padding: 40px; box-shadow: 0 10px 50px rgba(0,0,0,0.15); background: #ffffff;">
+      
+        <!-- Close Button -->
+        <button type="button" class="close" data-dismiss="modal" 
+        style="position: absolute; top: 15px; right: 20px; font-size: 35px; line-height: 0.8; opacity: 1; color: #000; font-weight: 300;">&times;</button>
+      
+        <div class="modal-body" style="padding: 10px;">
+            <!-- Typographic Header -->
+            <div class="text-left mb-4">
+                <h2 style="font-family: 'Inter', sans-serif; font-weight: 900; font-size: 55px; line-height: 0.9; margin: 0; color: #000; letter-spacing: -2px;">HI,</h2>
+                <h3 style="font-family: 'Inter', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase; margin: 0; color: #000; letter-spacing: -0.5px;">WELCOME BACK</h3>
+            </div>
+
+            <!-- Login Form -->
+            <div id="CustomerLoginForm" class="form-vertical">
+                {% form 'customer_login' %}
+                    {{ form.errors | default_errors }}
+
+                    <div class="form-group mb-3">
+                        <input type="email" name="customer[email]" id="CustomerEmail" class="form-control" placeholder="Email Address" autocorrect="off" autocapitalize="off" autofocus
+                        style="height: 55px; border-radius: 8px; border: 1px solid #e1e1e1; background: #fff; padding-left: 15px; font-family: 'Inter', sans-serif; font-size: 16px; color: #333;">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <input type="password" value="" name="customer[password]" id="CustomerPassword" class="form-control" placeholder="Password"
+                        style="height: 55px; border-radius: 8px; border: 1px solid #e1e1e1; background: #fff; padding-left: 15px; font-family: 'Inter', sans-serif; font-size: 16px; color: #333;">
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check pl-0">
+                            <!-- Visual box only -->
+                            <input class="" type="checkbox" id="rememberMe" style="margin-top: 4px;">
+                            <label class="form-check-label" for="rememberMe" style="font-family: 'Inter', sans-serif; font-size: 14px; color: #666; margin-left: 5px; cursor: pointer; font-weight: 400;">
+                                Remember me
+                            </label>
+                        </div>
+                        
+                        <a href="#recover" id="RecoverPassword" style="font-family: 'Inter', sans-serif; font-size: 14px; color: #666; text-decoration: underline; font-weight: 600;">Forgot password?</a>
+                    </div>
+
+                    <input type="submit" class="btn btn-block" value="Login"
+                    style="background: #eecf46; color: #000; font-weight: 600; border-radius: 50px; height: 55px; border: none; width: 100%; font-family: 'Inter', sans-serif; font-size: 16px; cursor: pointer;">
+                    
+                    <div class="text-center mt-3">
+                        <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #666;">Don't have account? </span>
+                        <a href="/account/register" style="font-family: 'Inter', sans-serif; font-size: 14px; color: #000; text-decoration: underline; font-weight: 700;">Sign up</a>
+                    </div>
+
+                {% endform %}
+            </div>
+
+            <!-- Recover Password Form (Hidden by default) -->
+            <div id="RecoverPasswordForm" class="hide" style="display: none;">
+                 <h2 style="font-family: 'Inter', sans-serif; font-weight: 900; font-size: 30px; margin-bottom: 20px; line-height: 1;">RESET PASSWORD</h2>
+                 <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #666; margin-bottom: 20px;">We will send you an email to reset your password.</p>
+                 
+                 {% form 'recover_customer_password' %}
+                  {{ form.errors | default_errors }}
+                  
+                  <div class="form-group mb-4">
+                    <input type="email" value="" name="email" id="RecoverEmail" class="form-control" placeholder="Email" autocorrect="off" autocapitalize="off"
+                    style="height: 55px; border-radius: 8px; border: 1px solid #e1e1e1;">
+                  </div>
+
+                  <input type="submit" class="btn btn-block" value="Submit"
+                  style="background: #eecf46; color: #000; font-weight: 600; border-radius: 50px; height: 55px; border: none; width: 100%; cursor: pointer;">
+                  
+                  <div class="text-center mt-3">
+                    <button type="button" id="HideRecoverPasswordLink" style="background: none; border: none; text-decoration: underline; font-family: 'Inter', sans-serif; color: #666;">Cancel</button>
+                  </div>
+                 {% endform %}
+            </div>
+            
+        </div>
+    </div>
+  </div>
+</div>
+<script>
+  /* Simple toggle for recover password within the modal */
+  document.addEventListener("DOMContentLoaded", function() {
+      // Logic for switching forms usually handled by theme.js but adding inline safe-guard
+      var recoverLink = document.getElementById('RecoverPassword');
+      var hideRecoverLink = document.getElementById('HideRecoverPasswordLink');
+      var loginForm = document.getElementById('CustomerLoginForm');
+      var recoverForm = document.getElementById('RecoverPasswordForm');
+
+      if(recoverLink){
+          recoverLink.addEventListener('click', function(e) {
+              e.preventDefault();
+              loginForm.style.display = 'none';
+              recoverForm.style.display = 'block';
+          });
+      }
+      if(hideRecoverLink){
+          hideRecoverLink.addEventListener('click', function(e) {
+              e.preventDefault();
+              recoverForm.style.display = 'none';
+              loginForm.style.display = 'block';
+          });
+      }
+  });
+</script>

@@ -1,0 +1,317 @@
+<style>
+  /* === ESTILOS PERSONALIZADOS (GOLD LUXURY) === */
+  
+  /* 1. Fondo Crema */
+  .customstyle{{ section.id }} {
+    background-color: #FDFAF5 !important; 
+  }
+
+  /* 2. TÍTULO GIGANTE AMARILLO */
+  #shopify-section-{{ section.id }} .section-title-1 {
+    text-align: center !important;
+    margin-bottom: 50px !important;
+    padding-top: 20px;
+  }
+  
+  #shopify-section-{{ section.id }} .section-title-1 > span {
+    color: #E5BE3C !important;          /* Dorado */
+    font-size: 80px !important;         /* Tamaño Grande */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+    font-weight: 900 !important;        /* Extra Grueso */
+    text-transform: uppercase !important;
+    letter-spacing: -2px !important;
+    line-height: 1 !important;
+    background: transparent !important;
+  }
+
+  @media (max-width: 768px) {
+    #shopify-section-{{ section.id }} .section-title-1 > span {
+      font-size: 45px !important;
+    }
+  }
+
+  /* 3. ALINEACIÓN IZQUIERDA EN LAS TARJETAS */
+  #shopify-section-{{ section.id }} .quote__slide {
+    text-align: left !important;
+    padding: 0 15px; /* Espacio entre columnas */
+  }
+  
+  #shopify-section-{{ section.id }} .quote-wrap {
+    text-align: left !important;
+  }
+
+  /* 4. ESTRELLAS AMARILLAS */
+  #shopify-section-{{ section.id }} .rating li {
+    color: #E5BE3C !important;
+    font-size: 18px;
+    padding-right: 2px;
+  }
+
+  /* 5. TEXTO DEL TESTIMONIO */
+  #shopify-section-{{ section.id }} .quote-wrap p {
+    color: #111;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  /* 6. AUTOR (Gris y con guion) */
+  #shopify-section-{{ section.id }} .quote-wrap h6 {
+    color: #888;
+    font-size: 14px;
+    text-transform: none !important;
+    font-weight: 500;
+    margin-top: 20px;
+    display: block;
+  }
+  #shopify-section-{{ section.id }} .quote-wrap h6:before {
+    content: '— ';
+  }
+
+  /* 7. FLECHAS (Alineadas abajo al centro) */
+  #shopify-section-{{ section.id }} .slick-arrow {
+    top: auto !important;
+    bottom: -50px !important; /* Mueve las flechas debajo de los textos */
+    transform: none !important;
+  }
+  
+  #shopify-section-{{ section.id }} .slick-prev {
+    left: 42% !important; /* Ajusta para centrar */
+  }
+  #shopify-section-{{ section.id }} .slick-next {
+    right: 42% !important; /* Ajusta para centrar */
+  }
+  
+  #shopify-section-{{ section.id }} .slick-arrow:before {
+    color: #000 !important; /* Flechas negras */
+    font-size: 30px !important;
+    opacity: 1 !important;
+  }
+
+  /* Ajuste de flechas en móvil para que no se solapen */
+  @media (max-width: 768px) {
+    #shopify-section-{{ section.id }} .slick-prev { left: 30% !important; }
+    #shopify-section-{{ section.id }} .slick-next { right: 30% !important; }
+  }
+
+</style>
+
+<div class="customstyle{{ section.id }} " data-aos={{section.settings.animation}}>
+  {%- include 'style-section' -%}
+<div class="{% if section.settings.fullwidth %}container-fluid{% else %}container{% endif %}">
+  <div class="section-block">
+    {%- include 'section-heading' -%}
+    {%- if section.blocks.size > 0 -%}
+    <div class="quotes-wrapper dots-negative " data-aos={{section.settings.animation}} data-aos-delay="200"> 
+      
+      <div class="quotes-slider row" id="Quotes-{{ section.id }}" 
+           data-rows="{{section.settings.rows}}"
+           data-slidesToShow="{{section.settings.show}}" 
+           data-slidestoscroll="1"
+           data-arrows="{{ section.settings.arrows }}"
+           data-dots="{{ section.settings.dots }}" 
+           data-draggable="{{ section.settings.draggable }}" 
+           data-infinite="{{ section.settings.infinite }}" 
+           data-section-id="{{ section.id }}" 
+           data-section-type="slickCarousels">
+        
+        {%- for block in section.blocks -%}
+        <div class="quote__slide-wrapper carousel__slide-wrapper--{{ block.id }}" {{ block.shopify_attributes }}>
+          <div class="quote__slide">
+            <div class="quote-wrap">
+              
+              {%- if block.settings.rate > 0 -%}
+              <ul class="rating mb-3">
+                {%- for i in (1..5) -%}
+                {%- assign iMax = block.settings.rate -%}
+                {%- if i <= iMax -%}
+                <li class="rated"><i class="fa fa-star"></i>★</li>
+                {%- else -%}
+                <li><i class="fa fa-star-o"></i>☆</li>
+                {%- endif -%}
+                {%- endfor -%}
+              </ul>
+              {%- endif -%}
+
+              {%- if block.settings.title != blank -%}
+              <h4 class="mb-2 font-weight-bold" style="font-size: 18px;">
+                {{ block.settings.title }}
+              </h4>
+              {%- endif -%}
+              
+              <div class="font-weight-light py-2"><p>“{{ block.settings.quote }}”</p></div>
+              
+              <h6 class="text-uppercase">{{ block.settings.author }}</h6>
+              
+              {%- if block.settings.avatar != blank -%}
+              <div class="author-avatar mt-3">
+                <img class="lazyload" src="{%- include 'srcBlank' -%}" data-src="{{block.settings.avatar | img_url : '300x'}}" />
+              </div>
+              {%- endif -%}
+              {%- if block.settings.info != blank -%}
+              <p class="small text-muted mt-1">{{ block.settings.info }}</p>
+              {%- endif -%}
+
+            </div>
+          </div>
+        </div>
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size == 0 -%}
+    {%- include 'no-blocks' -%}
+    {%- endif -%}
+  </div>
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials Gold",
+  "class": "index-section",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "select",
+      "id": "animation",
+      "options": [
+        { "value": "", "label": "None"},
+        { "value": "fade", "label": "Fade"},
+        { "value": "fade-up", "label": "Fade Up"}
+      ],
+      "label": "Select Animation"
+    },
+    {
+      "type": "text",
+      "id": "paddingsection",
+      "label": "Padding Section",
+      "default": "80px 0px 80px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "marginsection",
+      "label": "Margin Section",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    },
+    {
+      "type": "color",
+      "id": "bgsection",
+      "label": "Background Section",
+      "default": "#FDFAF5"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "REVIEWS"
+    },
+    {
+      "type": "textarea",
+      "id": "des",
+      "label": "HTML / Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "fullwidth",
+      "label": "Fullwidth",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "show",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Columns to Show",
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows",
+      "label": "Arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "draggable",
+      "label": "Draggable",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "dots",
+      "label": "Dots",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "infinite",
+      "label": "Infinite",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar"
+        },
+        {
+          "type": "text",
+          "id": "info",
+          "label": "Author's info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Comment Title",
+          "default": "Amazing Honey!"
+        },
+        {
+          "type": "range",
+          "id": "rate",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Text",
+          "default": "I love this product, it gives me energy without the crash."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials Gold",
+      "category": "Text",
+      "settings": {
+        "show": 3
+      },
+      "blocks": [
+        { "type": "quote" },
+        { "type": "quote" },
+        { "type": "quote" }
+      ]
+    }
+  ]
+}
+{% endschema %}

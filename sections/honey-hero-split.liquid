@@ -1,0 +1,409 @@
+{%- comment -%}
+  Honey Hero Split
+  A split-screen section (Text/Image) for high-impact product showcases.
+  Supports alternating layouts (Checkerboard) and mobile stacking.
+{%- endcomment -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-bg-content: {{ section.settings.bg_color_content }};
+    --section-bg-image: {{ section.settings.bg_color_image }};
+    --text-color: {{ section.settings.text_color }};
+    --gold-color: #D4AF37;
+    
+    /* Typography */
+    --font-size-headline-desktop: {{ section.settings.font_headline_desktop }}px;
+    --font-size-headline-mobile: {{ section.settings.font_headline_mobile }}px;
+    --font-size-body: {{ section.settings.font_body }}px;
+  }
+
+  .honey-split-section {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    min-height: {{ section.settings.height_desktop }}px; /* Desktop minimum height */
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: 989px) {
+    .honey-split-section {
+       min-height: auto; /* Let content dictate height on mobile */
+       flex-direction: column-reverse; /* Default: Image Top (if DOM order is Text, Image) -> No, standard is Image Top usually. Let's fix loop order */
+    }
+  }
+
+  /* Columns */
+  .hs-col {
+    flex: 0 0 100%;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  @media screen and (min-width: 990px) {
+    .hs-col {
+      flex: 0 0 50%;
+      width: 50%;
+      /* Height is determined by the container min-height or content */
+    }
+  }
+
+  /* Content Column */
+  .hs-col-content {
+    background-color: var(--section-bg-content);
+    color: var(--text-color);
+    padding: 3rem 2rem;
+    z-index: 2;
+  }
+
+  @media screen and (min-width: 990px) {
+    .hs-col-content {
+      padding: 4rem 6rem; /* High horizontal padding for "premium" whitespace */
+    }
+  }
+
+  /* Image Column */
+  .hs-col-image {
+    background-color: var(--section-bg-image);
+    min-height: 400px; /* Mobile minimum */
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 990px) {
+    .hs-col-image {
+      min-height: auto; /* Reset */
+    }
+  }
+
+  /* Inner Content */
+  .hs-badges {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  .hs-badge-img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0); /* Make black if background is yellow? Or allow original */
+    /* If user uploads colored badges, we might want them original. 
+       If background is dark, we might want them white? 
+       Let's stick to original and accessible opacity */
+  }
+
+  .hs-headline {
+    font-size: var(--font-size-headline-mobile);
+    line-height: 1.1;
+    font-weight: 800; /* Extra bold */
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  @media screen and (min-width: 990px) {
+    .hs-headline {
+      font-size: var(--font-size-headline-desktop);
+    }
+  }
+
+  .hs-body {
+    font-size: var(--font-size-body);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 450px;
+    opacity: 0.9;
+  }
+
+  .hs-price {
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-bottom: 0;
+  }
+
+  .hs-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(0,0,0,0.1); /* Subtle divider */
+    padding-top: 1.5rem;
+    width: 100%;
+    max-width: 450px;
+  }
+  
+  /* If text color is light, invert divider */
+  .hs-col-content[data-scheme="dark"] .hs-footer {
+     border-top-color: rgba(255,255,255,0.2);
+  }
+
+  .hs-link {
+    text-decoration: none;
+    color: currentColor;
+    font-weight: 600;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.2s;
+  }
+  
+  .hs-link:hover {
+    transform: translateX(5px);
+  }
+
+  /* Floating Image */
+  .hs-image {
+    width: 80%;
+    max-width: 450px;
+    height: auto;
+    object-fit: contain;
+    z-index: 1;
+    filter: drop-shadow(0 25px 50px rgba(0,0,0,0.5));
+    transform: scale(0.95);
+    transition: transform 0.8s ease-out;
+  }
+  
+  .honey-split-section.is-visible .hs-image {
+    transform: scale(1);
+  }
+
+  /* Responsive Order Control */
+  /* Default DOM: [Content] [Image] */
+  /* If setting is Image First (Desktop): Flex Row Reverse */
+  .honey-split-section--image-first {
+    flex-direction: row-reverse;
+  }
+
+  @media screen and (max-width: 989px) {
+    /* Mobile: Always Image Top usually looks best. 
+       If DOM is Content-Image, we need Column-Reverse.
+       If DOM is Image-Content (implied by flex-direction above?), standard Column.
+       
+       Let's stick to standard flex column-reverse to put 2nd child (Image) on top of 1st child (Content)
+       if we keep standard DOM order.
+    */
+    .honey-split-section {
+       flex-direction: column-reverse !important; 
+    }
+  }
+
+</style>
+
+<div id="shopify-section-{{ section.id }}" 
+     class="honey-split-section {% if section.settings.layout == 'image_first' %}honey-split-section--image-first{% endif %}"
+     data-section-type="honey-split">
+  
+  <!-- Content Column -->
+  <div class="hs-col hs-col-content" data-scheme="{% if section.settings.bg_color_content == '#000000' %}dark{% else %}light{% endif %}">
+    
+    <div class="hs-badges">
+      {% for i in (1..4) %}
+        {% capture badge_key %}badge_{{ i }}{% endcapture %}
+        {% assign badge_img = section.settings[badge_key] %}
+        {% if badge_img != blank %}
+          {{ badge_img | image_url: width: 100 | image_tag: class: 'hs-badge-img', loading: 'lazy' }}
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if section.settings.headline != blank %}
+      <h2 class="hs-headline">{{ section.settings.headline | newline_to_br }}</h2>
+    {% endif %}
+
+    {% if section.settings.body_text != blank %}
+      <div class="hs-body">{{ section.settings.body_text | newline_to_br }}</div>
+    {% endif %}
+
+    <div class="hs-footer">
+      {% if section.settings.price_text != blank %}
+        <div class="hs-price">{{ section.settings.price_text }}</div>
+      {% endif %}
+      
+      {% if section.settings.link_text != blank %}
+        <a href="{{ section.settings.link_url }}" class="hs-link">
+          {{ section.settings.link_text }}
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6H11M6 1L11 6L6 11"/></svg>
+        </a>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- Image Column -->
+  <div class="hs-col hs-col-image">
+    {% assign img = section.settings.image_desktop %}
+    {% if img != blank %}
+      {{ img | image_url: width: 800 | image_tag: class: 'hs-image', loading: 'lazy' }}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'hs-image' }}
+    {% endif %}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Honey Hero Split",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+       "type": "select",
+       "id": "layout",
+       "label": "Desktop Layout",
+       "default": "text_first",
+       "options": [
+          { "value": "text_first", "label": "Text Left / Image Right" },
+          { "value": "image_first", "label": "Image Left / Text Right" }
+       ]
+    },
+    {
+       "type": "range",
+       "id": "height_desktop",
+       "label": "Min Height (Desktop)",
+       "min": 400,
+       "max": 900,
+       "step": 50,
+       "default": 650
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+       "type": "color",
+       "id": "bg_color_content",
+       "label": "Text Background Color",
+       "default": "#EBC94C"
+    },
+    {
+       "type": "color",
+       "id": "text_color",
+       "label": "Text Color",
+       "default": "#1a1a1a"
+    },
+    {
+       "type": "color",
+       "id": "bg_color_image",
+       "label": "Image Background Color",
+       "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+       "type": "textarea",
+       "id": "headline",
+       "label": "Headline",
+       "default": "PATAGONIAN HONEY\nRAW ORGANIC\nWILDFLOWER"
+    },
+    {
+       "type": "textarea",
+       "id": "body_text",
+       "label": "Body Text",
+       "default": "Boost your Energy with our smooth, bright, and naturally invigorating honey."
+    },
+    {
+       "type": "text",
+       "id": "price_text",
+       "label": "Price Text",
+       "default": "Starting at $24.99"
+    },
+    {
+       "type": "text",
+       "id": "link_text",
+       "label": "Link Text",
+       "default": "Shop honey"
+    },
+    {
+       "type": "url",
+       "id": "link_url",
+       "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+       "type": "range",
+       "id": "font_headline_desktop",
+       "label": "Headline Size (Desktop)",
+       "min": 20,
+       "max": 80,
+       "step": 2,
+       "unit": "px",
+       "default": 48
+    },
+    {
+       "type": "range",
+       "id": "font_headline_mobile",
+       "label": "Headline Size (Mobile)",
+       "min": 18,
+       "max": 60,
+       "step": 2,
+       "unit": "px",
+       "default": 32
+    },
+    {
+       "type": "range",
+       "id": "font_body",
+       "label": "Body Text Size",
+       "min": 12,
+       "max": 24,
+       "step": 1,
+       "unit": "px",
+       "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+       "type": "image_picker",
+       "id": "image_desktop",
+       "label": "Product Image"
+    },
+    {
+       "type": "header",
+       "content": "Badges"
+    },
+    {
+       "type": "image_picker",
+       "id": "badge_1",
+       "label": "Badge 1"
+    },
+    {
+       "type": "image_picker",
+       "id": "badge_2",
+       "label": "Badge 2"
+    },
+    {
+       "type": "image_picker",
+       "id": "badge_3",
+       "label": "Badge 3"
+    },
+    {
+       "type": "image_picker",
+       "id": "badge_4",
+       "label": "Badge 4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Honey Hero Split"
+    }
+  ]
+}
+{% endschema %}

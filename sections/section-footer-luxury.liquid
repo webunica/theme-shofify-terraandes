@@ -1,0 +1,558 @@
+{% schema %}
+{
+  "name": "Luxury Footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#242424"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Gold)",
+      "default": "#E5BE3C"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "honeycomb_bg",
+      "label": "Honeycomb Background Image"
+    },
+    {
+      "type": "range",
+      "id": "honeycomb_width",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Honeycomb Image Width",
+      "default": 45
+    },
+    {
+      "type": "range",
+      "id": "honeycomb_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Honeycomb Opacity (Desktop)",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "honeycomb_width_mobile",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Honeycomb Mobile Width",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "honeycomb_opacity_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Honeycomb Mobile Opacity",
+      "default": 15
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_left",
+      "label": "Left Logo (Terra Andes)"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_right",
+      "label": "Right Logo (Certifications)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Title",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter & Contact",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "NEWS LETTERS"
+        },
+        {
+          "type": "header",
+          "content": "Contact Info"
+        },
+        {
+          "type": "text",
+          "id": "phone_label",
+          "label": "Phone Label",
+          "default": "PHONE/WHATSAPP:"
+        },
+        {
+          "type": "text",
+          "id": "phone_value",
+          "label": "Phone Value",
+          "default": "56 9 7216 8340"
+        },
+        {
+          "type": "text",
+          "id": "email_label",
+          "label": "Email Label",
+          "default": "MAIL:"
+        },
+        {
+          "type": "text",
+          "id": "email_value",
+          "label": "Email Value",
+          "default": "Miel@Terraandes.Cl"
+        },
+        {
+          "type": "text",
+          "id": "wechat_label",
+          "label": "WeChat Label",
+          "default": "WECHAT ID:"
+        },
+        {
+          "type": "text",
+          "id": "wechat_value",
+          "label": "WeChat Value",
+          "default": "Jpmolinao"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Footer",
+      "category": "Footer"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  /* 1. CONTENEDOR PRINCIPAL */
+  .footer-luxury-wrapper-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    padding: 80px 5% 40px 5%;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  /* 2. IMAGEN DE FONDO (PANAL DERECHA CON DEGRADADO/MÁSCARA) */
+  .footer-bg-honeycomb {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: {{ section.settings.honeycomb_width }}%; /* Ajustamos el ancho */
+    opacity: {{ section.settings.honeycomb_opacity | divided_by: 100.0 }};
+    
+    /* IMAGEN DE FONDO */
+    {% if section.settings.honeycomb_bg %}
+    background-image: url('{{ section.settings.honeycomb_bg | img_url: '1200x' }}');
+    {% else %}
+    background-image: url('https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Rectangulo_71_2x_63cbb48d-248b-4093-aa6f-ae131a615418.png?v=1764287855');
+    {% endif %}
+    
+    background-size: cover;
+    background-position: left center; /* Alineado para que se vea bien el panal */
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+
+    /* EFECTO MÁSCARA: Fusión suave hacia el negro */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 40%);
+    mask-image: linear-gradient(to right, transparent 0%, black 40%);
+  }
+
+  /* 3. CONTENIDO (GRID SUPERIOR) */
+  .footer-main-content {
+    position: relative;
+    z-index: 2; /* Texto encima del fondo */
+    display: grid;
+    /* 3 Columnas */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 40px;
+    margin-bottom: 80px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @media (min-width: 992px) {
+      .footer-main-content {
+          grid-template-columns: 1fr 1fr 2fr;
+      }
+  }
+
+  /* Títulos Dorados */
+  .footer-heading {
+    color: {{ section.settings.accent_color }};
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Enlaces */
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer-links li {
+    margin-bottom: 15px;
+  }
+  .footer-links a {
+    color: {{ section.settings.text_color }};
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover {
+    color: {{ section.settings.accent_color }};
+  }
+
+  /* 4. COLUMNA DERECHA (Newsletter + Info) */
+  .newsletter-form-wrap {
+    margin-bottom: 40px;
+    max-width: 400px;
+  }
+  
+  .newsletter-input-group {
+    position: relative;
+    border-bottom: 1px solid #777;
+    display: flex;
+    align-items: center;
+    padding-bottom: 10px;
+  }
+  
+  .newsletter-input {
+    background: transparent;
+    border: none;
+    color: {{ section.settings.text_color }};
+    width: 100%;
+    font-size: 16px; /* UX MOVIL: Evita zoom en iOS */
+    outline: none;
+    padding: 10px 0;
+  }
+  .newsletter-input::placeholder { color: #ccc; }
+  
+  .newsletter-submit {
+    background: transparent;
+    border: none;
+    color: {{ section.settings.text_color }};
+    font-size: 24px; /* Un poco más grande para tocar fácil */
+    cursor: pointer;
+    padding: 0 10px;
+  }
+
+  /* Datos de contacto */
+  .contact-info-block {
+    margin-bottom: 25px;
+  }
+  .contact-label {
+    color: {{ section.settings.accent_color }};
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .contact-value {
+    color: {{ section.settings.text_color }};
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  /* 5. ZONA INFERIOR (LOGOS) */
+  .footer-bottom-logos {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.05); /* Separador muy sutil */
+  }
+
+  /* Logo Izquierdo (Terra Andes) */
+  .logo-left-terra img {
+    max-width: 220px;
+    height: auto;
+    display: block;
+  }
+
+  /* Logos Derechos (Certificaciones) */
+  .logos-right-certifications img {
+    max-width: 380px;
+    height: auto;
+    display: block;
+  }
+  
+  .copyright-text {
+    width: 100%;
+    text-align: right;
+    font-size: 11px;
+    color: #888;
+    margin-top: 15px;
+  }
+
+  /* ESTILOS DE ACORDEÓN MÓVIL (DETAILS/SUMMARY) */
+  .mobile-accordion {
+    width: 100%;
+  }
+  
+  /* Por defecto (escritorio), se ve abierto y sin cursor */
+  .accordion-details[open] summary ~ * {
+    animation: none;
+  }
+  
+  .accordion-summary {
+    list-style: none; /* Quita el triángulo por defecto */
+    cursor: default;
+    outline: none;
+  }
+  .accordion-summary::-webkit-details-marker {
+    display: none;
+  }
+  
+  /* RESPONSIVE (MÓVIL) */
+  @media (max-width: 992px) {
+    .footer-luxury-wrapper-{{ section.id }} {
+        padding: 60px 20px 30px 20px;
+    }
+    
+    .footer-main-content {
+      grid-template-columns: 1fr;
+      gap: 30px; /* Menos espacio entre bloques */
+      margin-bottom: 50px;
+    }
+
+    /* Transformamos los títulos en botones de acordeón */
+    .accordion-summary {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .accordion-summary::after {
+      content: '+';
+      color: {{ section.settings.accent_color }};
+      font-size: 24px;
+      font-weight: 300;
+    }
+    .accordion-details[open] .accordion-summary::after {
+      content: '-';
+    }
+
+    .footer-heading {
+      margin-bottom: 10px; /* Título pegado al acordeón cerrado */
+      font-size: 18px;
+    }
+    
+    /* Newsletter column no es acordeón, mantenemos normal */
+    
+    .footer-bg-honeycomb {
+      width: {{ section.settings.honeycomb_width_mobile }}%;
+      opacity: {{ section.settings.honeycomb_opacity_mobile | divided_by: 100.0 }};
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
+    }
+    .footer-bottom-logos {
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      text-align: center;
+      padding-top: 30px;
+    }
+    .logos-right-wrapper {
+      text-align: center !important;
+    }
+    .copyright-text {
+      text-align: center;
+      margin-top: 25px;
+    }
+    .logo-left-terra img, .logos-right-certifications img {
+      max-width: 180px; /* Logos más pequeños en móvil */
+    }
+    .logo-left-terra {
+        margin-bottom: 10px;
+    }
+    
+    /* Alineación de links en móvil */
+    .footer-links {
+        padding-top: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+  }
+</style>
+
+<div class="footer-luxury-wrapper-{{ section.id }}">
+  
+  <div class="footer-bg-honeycomb"></div>
+
+  <div class="footer-main-content">
+    
+    {% for block in section.blocks %}
+    <div class="footer-col">
+      
+      {% case block.type %}
+        {% when 'menu' %}
+          <!-- Acordeón para móviles en los menús -->
+          <details class="accordion-details" open>
+            <summary class="accordion-summary">
+                <h3 class="footer-heading" style="margin-bottom:0; display:inline-block;">{{ block.settings.title }}</h3>
+            </summary>
+            
+            <div class="footer-links">
+                <ul>
+                {% for link in linklists[block.settings.menu].links %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% else %}
+                    {% if block.settings.menu == blank %}
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Contact</a></li>
+                    {% endif %}
+                {% endfor %}
+                </ul>
+            </div>
+          </details>
+
+          <!-- Script simple para forzar 'open' en escritorio si se cierra en móvil -->
+          <script>
+            // Aseguramos que en escritorio siempre estén abiertos
+            window.addEventListener('resize', function(){
+                if(window.innerWidth > 992) {
+                    var details = document.querySelectorAll('.accordion-details');
+                    details.forEach(function(detail){ detail.setAttribute('open', ''); });
+                } else {
+                     // Opcional: Cerrar al pasar a móvil
+                     var details = document.querySelectorAll('.accordion-details');
+                     details.forEach(function(detail){ detail.removeAttribute('open'); });
+                }
+            });
+            // Ejecutar al cargar si es móvil
+             if(window.innerWidth <= 992) {
+                 var details = document.querySelectorAll('.accordion-details');
+                 details.forEach(function(detail){ detail.removeAttribute('open'); });
+             }
+          </script>
+        
+        {% when 'newsletter' %}
+          <!-- La columna newsletter NO es acordeón, siempre visible -->
+          <h3 class="footer-heading">{{ block.settings.title }}</h3>
+          
+          <div class="newsletter-form-wrap">
+            {% form 'customer' %}
+              {{ form.errors | default_errors }}
+              {% if form.posted_successfully? %}
+                <p class="form-success">Thanks for subscribing!</p>
+              {% else %}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="newsletter-input-group">
+                  <input type="email"
+                    name="contact[email]"
+                    class="newsletter-input"
+                    value="{% if customer %}{{ customer.email }}{% endif %}"
+                    placeholder="Email address"
+                    autocorrect="off"
+                    autocapitalize="off">
+                  <button type="submit" class="newsletter-submit" name="commit">
+                    &rarr;
+                  </button>
+                </div>
+              {% endif %}
+            {% endform %}
+          </div>
+
+          <div class="contact-info-block">
+            <span class="contact-label">{{ block.settings.phone_label }}</span>
+            <span class="contact-value">{{ block.settings.phone_value }}</span>
+          </div>
+
+          <div class="contact-info-block">
+            <span class="contact-label">{{ block.settings.email_label }}</span>
+            <span class="contact-value">{{ block.settings.email_value }}</span>
+          </div>
+
+          <div class="contact-info-block">
+            <span class="contact-label">{{ block.settings.wechat_label }}</span>
+            <span class="contact-value">{{ block.settings.wechat_value }}</span>
+          </div>
+      {% endcase %}
+    </div>
+    {% endfor %}
+
+  </div>
+
+  <div class="footer-bottom-logos">
+    
+    <div class="logo-left-terra">
+      {% if section.settings.logo_left %}
+        <img src="{{ section.settings.logo_left | img_url: '400x' }}" alt="Terra Andes">
+      {% else %}
+        <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Grupo_46_2x_75744fc5-f7f9-4eaf-bb9b-7a85a6142de9.png?v=1764287879" alt="Terra Andes Native Honey">
+      {% endif %}
+    </div>
+
+    <div class="logos-right-wrapper" style="text-align: right;">
+      <div class="logos-right-certifications">
+        {% if section.settings.logo_right %}
+          <img src="{{ section.settings.logo_right | img_url: '600x' }}" alt="Certifications">
+        {% else %}
+          <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Grupo_47_2x_f3af9e5f-bb65-4825-b55e-ab153328d4d6.png?v=1764287868" alt="Certifications">
+        {% endif %}
+      </div>
+      <div class="copyright-text">
+        &copy; {{ "now" | date: "%Y" }} Terra Andes, Powered by Shopify
+      </div>
+    </div>
+
+  </div>
+
+</div>

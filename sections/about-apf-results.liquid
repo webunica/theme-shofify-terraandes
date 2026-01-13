@@ -1,0 +1,164 @@
+
+<style>
+  .apf-results-section {
+    padding: 60px 0;
+    background-color: #FEFFF8;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  /* Result Box Style */
+  .apf-result-box {
+    border: 2px solid #5faac7; /* Cyanish blue border from image */
+    padding: 10px 20px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .apf-result-box-title {
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 0.9;
+    color: #EBC03E;
+    text-transform: uppercase;
+    text-align: left;
+    margin: 0;
+  }
+  
+  /* General Text Styles */
+  .apf-text-block {
+    max-width: 800px;
+    margin: 0 auto 60px;
+    text-align: center; /* Default center */
+  }
+  .apf-text-block.text-left-align {
+      text-align: left;
+  }
+  
+  .apf-simple-title {
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 1;
+    color: #EBC03E;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  
+  .apf-text-content {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+  }
+  .apf-text-content strong {
+      font-weight: 700;
+      color: #000;
+  }
+  .apf-footer-bold {
+    font-weight: 900;
+    font-size: 20px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    color: #000;
+  }
+
+  @media (max-width: 768px) {
+    .apf-result-box-title { font-size: 32px; }
+    .apf-simple-title { font-size: 36px; }
+    .apf-text-content { font-size: 16px; }
+  }
+</style>
+
+<section class="apf-results-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 text-center">
+        
+        {% for block in section.blocks %}
+        
+          {% if block.type == 'boxed_result' %}
+            <div class="apf-text-block text-left-align" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+                <div class="apf-result-box">
+                    <h2 class="apf-result-box-title">
+                      {{ block.settings.title }}
+                    </h2>
+                </div>
+                <div class="apf-text-content">
+                  {{ block.settings.text }}
+                </div>
+            </div>
+            
+          {% elsif block.type == 'simple_text' %}
+            <div class="apf-text-block text-left-align" style="max-width: 800px;">
+               <h2 class="apf-simple-title">{{ block.settings.title }}</h2>
+               <div class="apf-text-content">
+                  {{ block.settings.text }}
+               </div>
+               {% if block.settings.footer_text != blank %}
+               <div class="apf-footer-bold">{{ block.settings.footer_text }}</div>
+               {% endif %}
+            </div>
+          {% endif %}
+          
+        {% endfor %}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About APF Text Blocks",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "boxed_result",
+      "name": "Boxed Result Highlight",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Box Title",
+          "default": "APF SHOWS RESULTS,<br>NOT ASSUMPTIONS"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text Below",
+          "default": "it’s a science-based scale that proves..."
+        }
+      ]
+    },
+    {
+      "type": "simple_text",
+      "name": "Title & Text",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "IS APF LIKE MANIKA'S UMF & MGO?"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Content"
+        },
+         {
+          "type": "textarea",
+          "id": "footer_text",
+          "label": "Bold Footer Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+       "name": "About APF Text Blocks",
+       "category": "Custom",
+       "blocks": [
+          { "type": "boxed_result" },
+          { "type": "simple_text" }
+       ]
+    }
+  ]
+}
+{% endschema %}

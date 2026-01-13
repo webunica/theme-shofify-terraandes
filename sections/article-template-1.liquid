@@ -1,0 +1,205 @@
+<!-- article-template-1.liquid Custom APF Design -->
+<style>
+  /* Custom APF Centering */
+  .apf-article-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 15px;
+      padding-right: 15px;
+  }
+
+  /* Custom APF Article Styles */
+  .apf-article-header h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 60px;
+    color: #E5BE3C;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  
+  .apf-article-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #222;
+    margin-bottom: 50px;
+    display: flex;
+    gap: 40px; /* Space between date and author */
+    font-weight: 600;
+  }
+  
+  .apf-article-content {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+  }
+  
+  .apf-article-content p {
+    margin-bottom: 25px;
+  }
+  
+  /* Image Styles */
+  .apf-article-image-container {
+      margin: 40px 0;
+      text-align: center;
+  }
+  .apf-article-image-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px; /* Optional slight radius */
+  }
+
+  /* Custom List Styles with Gold Arrow Icons */
+  .apf-article-content ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 30px;
+  }
+  
+  .apf-article-content li {
+    position: relative;
+    padding-left: 50px;
+    margin-bottom: 25px;
+  }
+  
+  .apf-article-content li::before {
+    content: '›'; /* Simple Character fallback, can use SVG background */
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    background-color: #E5BE3C;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* More Articles Section */
+  .apf-more-articles-section {
+    background-color: #FDF9EC; /* Light cream/beige */
+    padding: 60px 0;
+    margin-top: 80px;
+  }
+  
+  .apf-more-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 30px;
+    color: #E5BE3C;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+  }
+  
+  .apf-article-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .apf-article-row:last-child {
+      border-bottom: none;
+  }
+  
+  .apf-article-row-date {
+    font-weight: 600;
+    width: 200px;
+    color: #333; 
+  }
+  
+  .apf-article-row-title {
+     flex: 1;
+  }
+  .apf-article-row-title a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+  }
+  .apf-article-row-title a:hover {
+      color: #E5BE3C;
+  }
+
+  @media (max-width: 768px) {
+    .apf-article-header h1 { font-size: 40px; }
+    .apf-article-row { flex-direction: column; }
+    .apf-article-row-date { margin-bottom: 5px; }
+  }
+</style>
+
+<!-- Replaced 'container' with 'apf-article-container' -->
+<div class="apf-article-container pt-5">
+  <div class="row justify-content-center">
+    <!-- Main Content Column -->
+    <div class="col-lg-8">
+      
+      <div class="apf-article-header">
+        <h1>{{ article.title }}</h1>
+      </div>
+
+      <div class="apf-article-meta">
+        <span>{{ article.published_at | date: "%b %d, %Y" }}</span>
+        <span>{{ article.author }}</span>
+      </div>
+
+      <div class="apf-article-content rte">
+        {% if article.image %}
+          <div class="apf-article-image-container">
+             <img src="{{ article.image | img_url: '1000x' }}" alt="{{ article.title }}">
+          </div>
+        {% endif %}
+
+        {{ article.content }}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- More Articles Section -->
+<div class="apf-more-articles-section">
+  <!-- Use apf-article-container here too for consistent width -->
+  <div class="apf-article-container">
+     <div class="row justify-content-center">
+       <div class="col-lg-8">
+          <h3 class="apf-more-title">MORE ARTICLES</h3>
+          
+          <div class="apf-article-list">
+             {% assign current_article_id = article.id %}
+             {% for article_extra in blog.articles limit: 4 %}
+                {% unless article_extra.id == current_article_id %}
+                  <div class="apf-article-row">
+                     <div class="apf-article-row-date">{{ article_extra.published_at | date: "%b %d, %Y" }}</div>
+                     <div class="apf-article-row-title">
+                        <a href="{{ article_extra.url }}">{{ article_extra.title }}</a>
+                     </div>
+                  </div>
+                {% endunless %}
+             {% endfor %}
+          </div>
+       </div>
+     </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "APF Article Template",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Custom Design",
+      "info": "This template uses a fixed custom design."
+    }
+  ]
+}
+{% endschema %}

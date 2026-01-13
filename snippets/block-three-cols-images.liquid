@@ -1,0 +1,110 @@
+<style>
+  .block-three-cols-{{ block.id }} {
+    background-color: {{ block.settings.bg_color | default: '#E5BE3C' }};
+    padding: 60px 20px;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .block-three-cols-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .three-cols-item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* Title: Inter Black (900), 40px, Left */
+  .three-cols-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 1.1;
+    text-align: left;
+    color: #1d1d1d;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  /* Text: Inter Regular (400), 20px, Left */
+  .three-cols-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.4;
+    text-align: left;
+    color: #1d1d1d;
+    margin-bottom: 30px;
+    flex-grow: 1; /* Pushes image to bottom if height varies */
+  }
+
+  .three-cols-image-wrapper {
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .three-cols-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 1 / 1; /* Keeps them consistent squares as per design feel */
+  }
+
+  @media (max-width: 992px) {
+    .block-three-cols-container {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+  }
+</style>
+
+<div class="block-three-cols-{{ block.id }}">
+  <div class="block-three-cols-container">
+    
+    <!-- Column 1 -->
+    <div class="three-cols-item">
+      <h3 class="three-cols-title">{{ block.settings.col_1_title |  newline_to_br  }}</h3>
+      <div class="three-cols-text">{{ block.settings.col_1_text |  newline_to_br }}</div>
+      <div class="three-cols-image-wrapper">
+        {% if block.settings.col_1_image != blank %}
+          <img src="{{ block.settings.col_1_image | img_url: '600x' }}" alt="{{ block.settings.col_1_title }}" class="three-cols-image">
+        {% else %}
+           <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/honey-terra-andes-apf-2.jpg-1_copia_2x_94370d48-a54f-4572-bbf8-445d8390a527.png?v=1767832327" class="three-cols-image">
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="three-cols-item">
+      <h3 class="three-cols-title">{{ block.settings.col_2_title |  newline_to_br }}</h3>
+      <div class="three-cols-text">{{ block.settings.col_2_text | newline_to_br }}</div>
+      <div class="three-cols-image-wrapper">
+        {% if block.settings.col_2_image != blank %}
+          <img src="{{ block.settings.col_2_image | img_url: '600x' }}" alt="{{ block.settings.col_2_title }}" class="three-cols-image">
+        {% else %}
+           <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/web-terra-andes-plus-Artboard-37-copycertifications.jpg-1_copia_2x_1a2a21b9-c609-41ca-a853-e9e778665218.png?v=1767832367" class="three-cols-image">
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="three-cols-item">
+      <h3 class="three-cols-title">{{ block.settings.col_3_title |  newline_to_br }}</h3>
+      <div class="three-cols-text">{{ block.settings.col_3_text | newline_to_br }}</div>
+      <div class="three-cols-image-wrapper">
+        {% if block.settings.col_3_image != blank %}
+          <img src="{{ block.settings.col_3_image | img_url: '600x' }}" alt="{{ block.settings.col_3_title }}" class="three-cols-image">
+        {% else %}
+           {{ 'image' | placeholder_svg_tag: 'three-cols-image' }}
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,251 @@
+<style>
+  /* --- 1. Layout General de la Sección --- */
+  .apf-full-section-{{ block.id }} {
+    background-color: {{ block.settings.bg_color }}; /* Fondo Crema Claro */
+    color: #1A1A1A;
+    padding: 80px 20px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  
+  .apf-full-section-{{ block.id }} * {
+    box-sizing: border-box;
+  }
+
+  .apf-container-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas 50/50 */
+    gap: 80px; /* Espacio amplio entre columnas */
+    align-items: start; /* Alineación superior */
+  }
+
+  /* --- 2. Estilos Columna Izquierda --- */
+  .apf-col-left { padding-top: 10px; }
+  
+  .apf-heading {
+    font-size: 56px;
+    line-height: 0.95;
+    font-weight: 900;
+    color: #EBC956; /* Dorado */
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+  }
+
+  .apf-body-text p {
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    color: #444;
+  }
+  .apf-body-text strong { color: #000; font-weight: 700; }
+
+  .apf-statement-bold {
+    font-size: 19px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #111;
+    line-height: 1.3;
+  }
+
+  /* --- 3. Estilos Columna Derecha (Intro y Botón) --- */
+  .apf-intro-bold {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 40px;
+    color: #111;
+  }
+
+  .apf-button-wrapper {
+    text-align: right;
+    margin-top: 40px;
+  }
+  .apf-cta-btn {
+    background-color: #EBC956;
+    color: #000;
+    text-decoration: none;
+    padding: 15px 45px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+    display: inline-block;
+  }
+  .apf-cta-btn:hover {
+    background-color: #d4b240;
+    transform: translateY(-2px);
+  }
+
+  /* --- 4. ESTILOS DE LOS GRÁFICOS DE BARRAS (CSS Puro) --- */
+  .apf-bars-stack { width: 100%; }
+  .apf-unit { margin-bottom: 25px; }
+
+  /* Estructura de la barra flex */
+  .apf-bar-container {
+    display: flex;
+    height: 65px;
+    width: 100%;
+    border-radius: 0 10px 10px 0;
+    overflow: hidden;
+  }
+
+  /* Caja Negra */
+  .apf-label-box {
+    width: 90px; flex-shrink: 0; display: flex;
+    align-items: center; /* Center image */
+    justify-content: center;
+    padding: 0; /* Remove padding for image */
+    color: #EBC956; line-height: 1;
+    background-color: #242424; 
+    overflow: hidden;
+  }
+  
+  .apf-icon-img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Relleno Dorado */
+  .apf-fill {
+    background-color: #EBC956; height: 100%;
+    border-radius: 0 8px 8px 0; position: relative; z-index: 2;
+  }
+
+  /* Fondo Crema */
+  .apf-bg-space {
+    background-color: #F9F6E8; flex-grow: 1;
+    height: 100%; margin-left: -5px; z-index: 1;
+  }
+
+  /* Textos y Líneas */
+  .apf-desc {
+    margin-top: 12px; font-size: 15px;
+    line-height: 1.4; color: #333; margin-bottom: 15px;
+  }
+  .apf-desc p { margin: 0; }
+  .apf-desc strong { font-weight: 800; color: #000; }
+
+  .apf-line {
+    width: 100%; height: 1px;
+    border-top: 2px dashed #CCCCCC;
+  }
+
+  /* --- 5. Responsive --- */
+  @media (max-width: 992px) {
+    .apf-full-section-{{ block.id }} {
+       padding: 50px 20px;
+    }
+    
+    .apf-container-grid { 
+        grid-template-columns: 1fr; 
+        gap: 50px; 
+    }
+    
+    .apf-heading { 
+        font-size: 36px;  /* Smaller heading */
+        margin-bottom: 25px;
+    }
+    
+    .apf-body-text p {
+        font-size: 16px; 
+        margin-bottom: 20px;
+    }
+    
+    .apf-statement-bold {
+        font-size: 18px;
+    }
+    
+    .apf-intro-bold {
+        margin-bottom: 30px;
+        font-size: 16px;
+    }
+    
+    /* Optimize graph for mobile */
+    .apf-bar-container { 
+        height: 50px; 
+    } 
+    
+    .apf-label-box {
+        width: 70px;
+    }
+    
+    .apf-button-wrapper { 
+        text-align: center; 
+        margin-top: 30px;
+    }
+    
+    .apf-cta-btn {
+        width: 100%; /* Full width button on mobile */
+        max-width: 320px;
+        text-align: center;
+    }
+  }
+</style>
+
+<div class="apf-full-section-{{ block.id }}">
+  <div class="apf-container-grid">
+
+    <div class="apf-col-left">
+      <h2 class="apf-heading">{{ block.settings.heading | newline_to_br }}</h2>
+      
+      <div class="apf-body-text">
+        {{ block.settings.left_text }}
+        <p class="apf-statement-bold">
+          {{ block.settings.left_statement | newline_to_br }}
+        </p>
+      </div>
+    </div>
+
+
+    <div class="apf-col-right">
+      
+      <p class="apf-intro-bold">
+        {{ block.settings.right_intro }}
+      </p>
+
+      <div class="apf-bars-stack">
+          {% for i in (1..3) %}
+            {% capture icon_key %}bar_{{i}}_icon{% endcapture %}
+            {% capture width_key %}bar_{{i}}_width{% endcapture %}
+            {% capture desc_key %}bar_{{i}}_desc{% endcapture %}
+            
+            {% comment %}Hack to access dynamic key settings if possible, otherwise we check if content exists{% endcomment %}
+            {% assign width_val = block.settings[width_key] %}
+            {% assign desc_val = block.settings[desc_key] %}
+            
+            {% if width_val != blank %}
+            <div class="apf-unit">
+              <div class="apf-bar-container">
+                <div class="apf-label-box">
+                  {% if block.settings[icon_key] != blank %}
+                    <img src="{{ block.settings[icon_key] | img_url: '100x' }}" alt="" class="apf-icon-img">
+                  {% else %}
+                    <!-- Placeholder/Fallback -->
+                    <span style="font-weight:800; font-size:12px;">IMG</span>
+                  {% endif %}
+                </div>
+                <div class="apf-fill" style="width: {{ width_val }}%;"></div> 
+                <div class="apf-bg-space"></div>
+              </div>
+              <div class="apf-desc">{{ desc_val }}</div>
+              {% if i < 3 %}
+              <div class="apf-line"></div>
+              {% endif %}
+            </div>
+            {% endif %}
+          {% endfor %}
+      </div> 
+      
+      <div class="apf-button-wrapper">
+        <a href="{{ block.settings.button_link }}" class="apf-cta-btn">{{ block.settings.button_label }} <span>→</span></a>
+      </div>
+
+    </div> 
+  </div>
+</div>

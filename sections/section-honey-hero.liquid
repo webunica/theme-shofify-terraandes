@@ -1,0 +1,406 @@
+{% schema %}
+{
+  "name": "Honey Hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+       "type": "select",
+       "id": "desktop_layout",
+       "label": "Desktop Layout",
+       "default": "text_left",
+       "options": [
+          { "value": "text_left", "label": "Text Left / Image Right" },
+          { "value": "image_left", "label": "Image Left / Text Right" }
+       ]
+    },
+    {
+      "type": "header",
+      "content": "Left Column Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_left",
+      "label": "Background Color Left",
+      "default": "#E9C443"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_left",
+      "label": "Background Image Left"
+    },
+    {
+      "type": "image_picker",
+      "id": "logos_image",
+      "label": "Logos Image"
+    },
+    {
+       "type": "range",
+       "id": "badges_width_mobile",
+       "min": 20,
+       "max": 100,
+       "step": 5,
+       "unit": "%",
+       "label": "Badges Width (Mobile)",
+       "default": 80
+    },
+    {
+       "type": "range",
+       "id": "product_width_mobile",
+       "min": 20,
+       "max": 100,
+       "step": 5,
+       "unit": "%",
+       "label": "Product Image Width (Mobile)",
+       "default": 65
+    },
+    {
+       "type": "range",
+       "id": "image_container_height_mobile",
+       "min": 200,
+       "max": 800,
+       "step": 10,
+       "unit": "px",
+       "label": "Image Section Height (Mobile)",
+       "default": 400
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "default": "Patagonian Honey<br>Raw Organic<br>Ulmo Rainforest"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Build a Shield with our dense and silky honey featuring natural floral depth.<br><br>Your everyday protective ritual in every spoon."
+    },
+    {
+      "type": "text",
+      "id": "price_text",
+      "label": "Price Text",
+      "default": "Starting at $24.99"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Shop honey"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Right Column Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_right",
+      "label": "Background Color Right",
+      "default": "#1F1F1F"
+    },
+    {
+        "type": "image_picker",
+        "id": "bg_image_right",
+        "label": "Background Image Right"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing"
+    },
+    {
+       "type": "range",
+       "id": "padding_mobile_top",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "unit": "px",
+       "label": "Mobile Padding Top",
+       "default": 40
+    },
+    {
+       "type": "range",
+       "id": "padding_mobile_bottom",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "unit": "px",
+       "label": "Mobile Padding Bottom",
+       "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Honey Hero",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  /* --- Estilos Encapsulados para el Banner --- */
+  .honey-hero-section-{{ section.id }} {
+    display: flex;
+    flex-wrap: wrap; /* Importante para la grilla estricta */
+    width: 100%;
+    min-height: 600px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+    /* Layout Logic */
+    flex-direction: row;
+  }
+  
+  .honey-hero-section-{{ section.id }}.layout--image-left {
+    flex-direction: row-reverse;
+  }
+  
+  .honey-hero-section-{{ section.id }} * {
+    box-sizing: border-box;
+  }
+
+  /* --- DEFINICIÓN DE COLUMNAS 50/50 --- */
+  .honey-hero-left, 
+  .honey-hero-right {
+    flex: 0 0 50%;      /* Base exacta del 50% */
+    width: 50%;         /* Ancho explícito */
+    max-width: 50%;     /* Límite duro */
+  }
+
+  /* --- Columna Izquierda (Amarilla / Texto) --- */
+  .honey-hero-left {
+    background-color: {{ section.settings.bg_color_left }};
+    {% if section.settings.bg_image_left != blank %}
+    background-image: url('{{ section.settings.bg_image_left | img_url: 'master' }}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    {% endif %}
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    color: #222;
+  }
+
+  /* Contenedor de los logos */
+  .logos-container {
+    margin-bottom: 40px;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .logos-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Tipografía del lado izquierdo */
+  .honey-title {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: #1D1D1D;
+  }
+
+  .honey-description {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: 50px;
+    color: #333;
+  }
+
+  /* Footer con precio y enlace */
+  .honey-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 600px;
+    font-weight: 700;
+  }
+
+  .honey-price {
+    font-size: 1.25rem;
+  }
+
+  .honey-link {
+    text-decoration: none;
+    color: #1D1D1D;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.3s ease;
+  }
+
+  .honey-link:hover {
+    opacity: 0.7;
+  }
+
+  .honey-link span {
+    margin-left: 8px;
+    font-size: 1.2rem;
+  }
+
+  /* --- Columna Derecha (Oscura / Imagen) --- */
+  .honey-hero-right {
+    background-color: {{ section.settings.bg_color_right }};
+    {% if section.settings.bg_image_right != blank %}
+    background-image: url('{{ section.settings.bg_image_right | img_url: 'master' }}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    {% endif %}
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    /* Quitamos padding en desktop para que se vea limpio, 
+       pero se puede agregar si lo necesitas */
+  }
+
+  /* La imagen del producto */
+  .product-jar-image {
+    max-width: 90%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* --- Responsive (Móviles y Tablets) --- */
+  @media (max-width: 992px) {
+    
+    /* Rompemos el 50/50 en móvil para que usen todo el ancho */
+    .honey-hero-left, 
+    .honey-hero-right {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .honey-hero-section-{{ section.id }},
+    .honey-hero-section-{{ section.id }}.layout--image-left {
+      flex-direction: column-reverse; /* Imagen arriba, texto abajo */
+      height: auto;
+      min-height: auto; /* Remove fixed min-height */
+    }
+
+    /* Ajustes para la parte de la imagen en móvil */
+    .honey-hero-right {
+      padding: 0px 20px 0px 20px; /* Removed top padding to lift elements */
+      min-height: {{ section.settings.image_container_height_mobile }}px; /* Controlled by user */
+      max-height: none; /* Remove height restriction so image can grow */
+      align-items: center; /* Align image to center to look balanced if section is tall */
+      display: flex;
+    }
+    
+    .product-jar-image {
+        width: {{ section.settings.product_width_mobile }}%; /* Force width */
+        max-width: none;
+        height: auto;
+        max-height: none;
+        margin-bottom: -10px;
+    }
+
+    /* Ajustes para la parte de texto en móvil */
+    .honey-hero-left {
+      padding: {{ section.settings.padding_mobile_top }}px 25px {{ section.settings.padding_mobile_bottom }}px 25px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .honey-title {
+      font-size: 2.4rem; /* Slightly larger for impact */
+      margin-bottom: 20px;
+    }
+
+    .logos-container {
+      margin: 0 auto 25px auto;
+      max-width: {{ section.settings.badges_width_mobile }}%;
+    }
+
+    .honey-description {
+       font-size: 1rem;
+       margin-bottom: 35px;
+    }
+
+    .honey-footer {
+      flex-direction: column;
+      gap: 25px;
+      width: 100%;
+    }
+    
+    .honey-link {
+        background: #1D1D1D;
+        color: #fff;
+        padding: 12px 30px;
+        border-radius: 50px; /* Convert link to more tappable button style on mobile */
+        justify-content: center;
+        width: 100%;
+        max-width: 280px;
+    }
+    .honey-link span {
+        color: #fff;
+    }
+    .honey-price {
+        font-size: 1.1rem;
+        order: -1; /* Price above button */
+    }
+  }
+</style>
+
+<div class="honey-hero-section-{{ section.id }} {% if section.settings.desktop_layout == 'image_left' %}layout--image-left{% endif %}">
+
+  <div class="honey-hero-left">
+    <div class="logos-container">
+      {% if section.settings.logos_image %}
+        <img src="{{ section.settings.logos_image | img_url: '400x' }}" alt="Logos" class="logos-image">
+      {% else %}
+        <img src="https://cdn.shopify.com/s/files/1/0975/7619/0233/files/Grupo_45.png?v=1764256158" alt="Logos placeholder" class="logos-image">
+      {% endif %}
+    </div>
+
+    <h1 class="honey-title">
+      {{ section.settings.title | newline_to_br }}
+    </h1>
+
+    <p class="honey-description">
+      {{ section.settings.description | newline_to_br }}
+    </p>
+
+    <div class="honey-footer">
+      <span class="honey-price">{{ section.settings.price_text }}</span>
+      <a href="{{ section.settings.button_link }}" class="honey-link">
+        {{ section.settings.button_label }} <span>→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="honey-hero-right">
+    {% if section.settings.product_image %}
+      <img src="{{ section.settings.product_image | img_url: '1000x' }}" alt="Product" class="product-jar-image">
+    {% else %}
+      <img src="https://terraandess.myshopify.com/cdn/shop/files/envase-miel_960x.png?v=1764255565" alt="Product placeholder" class="product-jar-image">
+    {% endif %}
+  </div>
+
+</div>
